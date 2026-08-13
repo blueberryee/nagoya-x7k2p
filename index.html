@@ -400,6 +400,33 @@
   }
   .cal-clear:hover{color:var(--gold);}
 
+  .selection-banner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    background:rgba(232,85,42,0.18);
+    border:1px solid var(--vermillion);
+    border-radius:6px;
+    padding:8px 10px;
+    margin:-4px 0 14px;
+    font-size:11.5px;
+    color:var(--paper);
+  }
+  .selection-banner b{color:var(--vermillion);}
+  .selection-banner button{
+    flex-shrink:0;
+    font-family:'Oswald';
+    font-size:10px;
+    background:none;
+    border:1px solid rgba(242,236,221,0.4);
+    color:rgba(242,236,221,0.8);
+    padding:3px 8px;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .selection-banner button:hover{border-color:var(--gold); color:var(--gold);}
+
   .pool-section-title{
     font-family:'Oswald';
     font-size:11px;
@@ -441,6 +468,7 @@
 
     <div class="mini-cal" id="miniCal"></div>
     <button class="cal-clear" id="calClear">날짜 필터 해제</button>
+    <div id="selectionBanner" style="display:none;"></div>
 
     <div class="pool-section-title">경기 <span id="gameCount" style="font-weight:400;letter-spacing:0;text-transform:none;"></span></div>
     <div id="gamePool"></div>
@@ -947,12 +975,32 @@ function renderTicketCard(t, isAdded){
   `;
 }
 
+function renderSelectionBanner(){
+  const banner = document.getElementById('selectionBanner');
+  if(!banner) return;
+  if(!selectedTicket){
+    banner.style.display = 'none';
+    banner.innerHTML = '';
+    return;
+  }
+  const t = ticketPool.find(x=>x.id===selectedTicket);
+  banner.style.display = 'flex';
+  banner.className = 'selection-banner';
+  banner.innerHTML = `<span><b>${t?t.title:'선택됨'}</b> 선택됨 — 배치할 칸을 클릭하세요</span><button id="cancelSelectBtn">취소</button>`;
+  document.getElementById('cancelSelectBtn').addEventListener('click', ()=>{
+    selectedTicket = null;
+    renderTicketPool(document.getElementById('searchBox').value);
+  });
+}
+
 function renderTicketPool(filter=""){
   const gamePoolEl = document.getElementById('gamePool');
   const otherPoolEl = document.getElementById('otherPool');
   const gameCountEl = document.getElementById('gameCount');
   const f = filter.trim().toLowerCase();
   const placedPoolIds = new Set(placedBlocks.map(b=>b.poolId).filter(Boolean));
+
+  renderSelectionBanner();
 
   const passes = t => {
     // 날짜 필터를 걸었을 때는 이미 캘린더에 있어도 계속 보이게(대신 "추가됨" 표시)
@@ -1058,6 +1106,8 @@ function renderGrid(){
         cell.addEventListener('click', ()=>{
           if(selectedTicket){
             placeFromPool(selectedTicket, d, h);
+            selectedTicket = null; // 배치 후 선택 자동 해제 (계속 중복 추가되는 것 방지)
+            renderTicketPool(document.getElementById('searchBox').value);
           } else {
             openFreeModal(d,h);
           }
