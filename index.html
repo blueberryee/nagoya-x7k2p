@@ -1174,13 +1174,59 @@ document.getElementById('addFreeBtn').addEventListener('click', ()=>{
   openFreeModal(0, HOUR_START);
 });
 
+// 같은 날 겹치는 블록들을 세로 컬럼으로 나눠 배치하기 위한 레이아웃 계산
+function computeOverlapLayout(dayBlocks){
+  const sorted = [...dayBlocks].sort((a,b)=> a.startHour-b.startHour || (a.startHour+a.duration)-(b.startHour+b.duration));
+  const layout = new Map(); // id -> {col}
+  const active = []; // {endHour, col}
+  sorted.forEach(b=>{
+    for(let i=active.length-1;i>=0;i--){
+      if(active[i].endHour <= b.startHour) active.splice(i,1);
+    }
+    const usedCols = new Set(active.map(a=>a.col));
+    let col = 0;
+    while(usedCols.has(col)) col++;
+    active.push({endHour: b.startHour+b.duration, col});
+    layout.set(b.id, {col});
+  });
+
+  // 겹치는 블록들을 하나의 군집으로 묶어(union-find) 군집 내 최대 컬럼 수를 totalCols로 부여
+  const parent = {};
+  sorted.forEach(b=>parent[b.id]=b.id);
+  function find(x){ return parent[x]===x ? x : (parent[x]=find(parent[x])); }
+  function union(a,b){ const ra=find(a), rb=find(b); if(ra!==rb) parent[ra]=rb; }
+  for(let i=0;i<sorted.length;i++){
+    for(let j=i+1;j<sorted.length;j++){
+      const a=sorted[i], b=sorted[j];
+      if(a.startHour < b.startHour+b.duration && b.startHour < a.startHour+a.duration){
+        union(a.id, b.id);
+      }
+    }
+  }
+  const clusterMax = {};
+  sorted.forEach(b=>{
+    const root = find(b.id);
+    const col = layout.get(b.id).col;
+    clusterMax[root] = Math.max(clusterMax[root]||0, col+1);
+  });
+  sorted.forEach(b=>{
+    layout.get(b.id).totalCols = clusterMax[find(b.id)];
+  });
+  return layout;
+}
+
 function renderBlocks(){
   // clear old blocks & travel tags
   document.querySelectorAll('.block, .travel-tag').forEach(n=>n.remove());
 
-  // group by day for travel calc
+  // group by day for travel calc & overlap layout
   const byDay = {};
   placedBlocks.forEach(b=>{ (byDay[b.day]=byDay[b.day]||[]).push(b); });
+
+  const overlapLayouts = {};
+  Object.entries(byDay).forEach(([day, list])=>{
+    overlapLayouts[day] = computeOverlapLayout(list);
+  });
 
   placedBlocks.forEach(b=>{
     const cellEl = document.querySelector(`.cell[data-day="${b.day}"][data-hour="${Math.floor(b.startHour)}"]`);
@@ -1189,6 +1235,12 @@ function renderBlocks(){
     const offsetTop = (b.startHour - Math.floor(b.startHour)) * ROW_H;
     const top = cellEl.offsetTop + offsetTop;
     const height = Math.max(b.duration*ROW_H - 4, 20);
+
+    const layoutInfo = overlapLayouts[b.day]?.get(b.id) || {col:0, totalCols:1};
+    const gap = 2;
+    const cellInnerWidth = cellEl.offsetWidth - 6;
+    const colWidth = (cellInnerWidth - gap*(layoutInfo.totalCols-1)) / layoutInfo.totalCols;
+    const leftOffset = layoutInfo.col * (colWidth + gap);
 
     const blockEl = el('div','block'+(b.kind==='sport'?'':''));
     blockEl.dataset.kind = b.kind;
@@ -1199,9 +1251,9 @@ function renderBlocks(){
     }
     blockEl.style.top = top+'px';
     blockEl.style.height = height+'px';
-    // position via left offset of the cell relative to its own week-grid
-    blockEl.style.left = (cellEl.offsetLeft+3)+'px';
-    blockEl.style.width = (cellEl.offsetWidth-6)+'px';
+    // position via left offset of the cell relative to its own week-grid, split into columns if overlapping
+    blockEl.style.left = (cellEl.offsetLeft+3+leftOffset)+'px';
+    blockEl.style.width = Math.max(colWidth, 24)+'px';
     blockEl.style.position = 'absolute';
     blockEl.innerHTML = `
       <span class="remove" title="삭제">✕</span>
