@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 아이치·나고야 아시안게임 일정표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181F;
+    --navy:#1B2A4A;
+    --navy-deep:#101a30;
+    --vermillion:#E8552A;
+    --gold:#D4A73D;
+    --teal:#3E6B63;
+    --paper:#F2ECDD;
+    --paper-line:#ddd3ba;
+    --white:#fffdf8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(232,85,42,0.08), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(212,167,61,0.06), transparent 45%);
+    font-family:'Noto Sans KR', sans-serif;
+    color:var(--paper);
+    min-height:100vh;
+  }
+  .oswald{font-family:'Oswald', sans-serif;}
+
+  header{
+    padding:28px 24px 18px;
+    border-bottom:1px solid rgba(242,236,221,0.15);
+  }
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    font-size:12px;
+    letter-spacing:0.28em;
+    color:var(--vermillion);
+    text-transform:uppercase;
+    margin:0 0 6px;
+  }
+  h1{
+    margin:0;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,36px);
+    letter-spacing:0.01em;
+    color:var(--paper);
+  }
+  .sub{
+    margin:6px 0 0;
+    font-size:13px;
+    color:rgba(242,236,221,0.6);
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:0;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  /* ---- Sidebar : ticket search & pool ---- */
+  .sidebar{
+    padding:20px;
+    border-right:1px solid rgba(242,236,221,0.12);
+    position:sticky;
+    top:0;
+  }
+  .sidebar h2{
+    font-family:'Oswald';
+    font-size:14px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 12px;
+  }
+  input.search{
+    width:100%;
+    padding:10px 12px;
+    border-radius:6px;
+    border:1px solid rgba(242,236,221,0.25);
+    background:rgba(255,255,255,0.05);
+    color:var(--paper);
+    font-family:'Noto Sans KR';
+    font-size:13px;
+    margin-bottom:14px;
+    outline:none;
+  }
+  input.search::placeholder{color:rgba(242,236,221,0.4);}
+  input.search:focus{border-color:var(--vermillion);}
+
+  .ticket-site-link{
+    display:block;
+    text-align:center;
+    padding:9px 10px;
+    margin-bottom:12px;
+    border-radius:6px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    font-family:'Noto Sans KR';
+    font-size:12.5px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .12s, color .12s;
+  }
+  .ticket-site-link:hover{background:var(--gold); color:var(--navy-deep);}
+
+  .ticket{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:8px;
+    padding:12px 14px 12px 16px;
+    margin-bottom:12px;
+    cursor:grab;
+    box-shadow:0 3px 8px rgba(0,0,0,0.25);
+    border-left:5px solid var(--vermillion);
+    transition:transform .12s ease;
+  }
+  .ticket[data-kind="basketball5"]{border-left-color:var(--vermillion);}
+  .ticket[data-kind="3x3"]{border-left-color:var(--teal);}
+  .ticket[data-kind="baseball"]{border-left-color:var(--gold);}
+  .ticket[data-kind="etc"]{border-left-color:#8a7f9b;}
+  .ticket[data-kind="flight"]{border-left-color:#4a86c9;}
+  .ticket[data-kind="hotel"]{border-left-color:#9b7fc9;}
+  .ticket[data-kind="volleyball"]{border-left-color:#2f9e8f;}
+  .ticket[data-kind="handball"]{border-left-color:#b23a6b;}
+  .ticket[data-kind="badminton"]{border-left-color:#8aa63e;}
+  .ticket[data-kind="sport"]{border-left-color:var(--accent, #8a7f9b);}
+  .ticket.mine{box-shadow:0 0 0 2px var(--gold) inset, 0 3px 8px rgba(0,0,0,0.25);}
+  .mine-badge{
+    float:right;
+    font-family:'Oswald';
+    font-size:9px;
+    letter-spacing:0.06em;
+    color:#8a6d1a;
+    background:rgba(212,167,61,0.35);
+    padding:2px 6px;
+    border-radius:3px;
+  }
+  .ticket:hover{transform:translateX(2px);}
+  .ticket.selected{outline:2px solid var(--vermillion);}
+  .ticket .perf{
+    position:absolute;
+    left:-1px; top:50%;
+    width:10px;height:10px;
+    background:var(--navy-deep);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .t-kind{font-family:'Oswald';font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--vermillion);}
+  .t-title{font-weight:700;font-size:14px;margin:2px 0 4px;}
+  .t-meta{font-size:11.5px;color:#5a5342;line-height:1.5;}
+
+  .add-free{
+    margin-top:6px;
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:1px dashed rgba(242,236,221,0.35);
+    background:transparent;
+    color:rgba(242,236,221,0.75);
+    font-family:'Noto Sans KR';
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .add-free:hover{border-color:var(--gold);color:var(--gold);}
+
+  .quick-add{
+    float:right;
+    font-family:'Oswald';
+    font-size:10px;
+    letter-spacing:0.04em;
+    padding:3px 8px;
+    border-radius:4px;
+    border:1px solid var(--vermillion);
+    background:transparent;
+    color:var(--vermillion);
+    cursor:pointer;
+  }
+  .quick-add:hover{background:var(--vermillion); color:#fff;}
+  .ticket.is-added{opacity:0.6;}
+  .quick-add:disabled{border-color:rgba(242,236,221,0.25); color:rgba(242,236,221,0.4);}
+
+  .note{
+    margin-top:16px;
+    font-size:11px;
+    line-height:1.6;
+    color:rgba(242,236,221,0.45);
+    padding-top:14px;
+    border-top:1px solid rgba(242,236,221,0.1);
+  }
+
+  /* ---- Grid ---- */
+  .grid-wrap{padding:20px 20px 60px;}
+  .grid{
+    display:grid;
+    position:relative;
+    margin-bottom:28px;
+  }
+  .grid:last-child{margin-bottom:0;}
+  .corner{
+    position:sticky; left:0; top:0; z-index:3;
+    background:var(--navy-deep);
+  }
+  .day-head{
+    font-family:'Oswald';
+    text-align:center;
+    padding:10px 4px 12px;
+    border-left:1px solid rgba(242,236,221,0.1);
+    background:var(--navy-deep);
+    position:sticky; top:0; z-index:2;
+  }
+  .day-head .dnum{font-size:20px;font-weight:600;}
+  .day-head .dwk{font-size:10px;letter-spacing:0.12em;color:rgba(242,236,221,0.5);text-transform:uppercase;}
+  .day-head.weekend .dnum{color:var(--vermillion);}
+
+  .hour-label{
+    font-family:'Oswald';
+    font-size:10.5px;
+    color:rgba(242,236,221,0.4);
+    text-align:right;
+    padding:2px 8px 0 0;
+    position:sticky; left:0;
+    background:var(--navy-deep);
+    border-top:1px solid rgba(242,236,221,0.06);
+  }
+  .cell{
+    min-height:46px;
+    border-top:1px solid rgba(242,236,221,0.06);
+    border-left:1px solid rgba(242,236,221,0.06);
+    position:relative;
+    transition:background .1s;
+  }
+  .cell:hover{background:rgba(232,85,42,0.08);}
+  .cell.drop-hover{background:rgba(232,85,42,0.22);}
+
+  .block{
+    position:absolute;
+    left:3px; right:3px;
+    border-radius:5px;
+    padding:5px 7px;
+    font-size:11px;
+    line-height:1.35;
+    color:var(--white);
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 2px 5px rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .block .b-title{font-weight:700;font-size:11.5px;}
+  .block .b-meta{opacity:0.85;font-size:10px;}
+  .block[data-kind="basketball5"]{background:linear-gradient(135deg,var(--vermillion),#c9411b);}
+  .block[data-kind="3x3"]{background:linear-gradient(135deg,var(--teal),#2b514a);}
+  .block[data-kind="baseball"]{background:linear-gradient(135deg,var(--gold),#a9822a);}
+  .block[data-kind="free"]{background:linear-gradient(135deg,#5a5470,#413c56);}
+  .block[data-kind="etc"]{background:linear-gradient(135deg,#6b6480,#4b4560);}
+  .block[data-kind="flight"]{background:linear-gradient(135deg,#4a86c9,#2f5f96);}
+  .block[data-kind="hotel"]{background:linear-gradient(135deg,#9b7fc9,#6f56a0);}
+  .block[data-kind="volleyball"]{background:linear-gradient(135deg,#2f9e8f,#227267);}
+  .block[data-kind="handball"]{background:linear-gradient(135deg,#b23a6b,#832a4d);}
+  .block[data-kind="badminton"]{background:linear-gradient(135deg,#8aa63e,#63792c);}
+  .block[data-kind="sport"]{background:linear-gradient(135deg, var(--accent-a,#8a7f9b), var(--accent-b,#6b6480));}
+  .block .remove{
+    position:absolute; top:2px; right:4px;
+    font-size:12px; opacity:0.6; cursor:pointer;
+  }
+  .block .remove:hover{opacity:1;}
+
+  .travel-tag{
+    position:absolute;
+    left:3px; right:3px;
+    font-size:9.5px;
+    text-align:center;
+    color:var(--gold);
+    font-family:'Oswald';
+    letter-spacing:0.03em;
+    pointer-events:none;
+  }
+
+  .legend{
+    display:flex; gap:14px; flex-wrap:wrap;
+    padding:0 24px 18px;
+    font-size:11px;
+    color:rgba(242,236,221,0.6);
+    align-items:center;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .swatch{width:10px;height:10px;border-radius:2px;display:inline-block;}
+  .save-status{
+    margin-left:auto;
+    font-family:'Oswald';
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:rgba(242,236,221,0.35);
+  }
+  .save-status.saving{color:var(--gold);}
+  .save-status.saved{color:var(--teal);}
+
+  /* ---- Modal ---- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(10,14,24,0.65);
+    display:flex; align-items:center; justify-content:center;
+    z-index:50;
+  }
+  .modal{
+    background:var(--paper);
+    color:var(--ink);
+    width:min(380px, 90vw);
+    border-radius:10px;
+    padding:22px 22px 18px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.5);
+  }
+  .modal h3{
+    margin:0 0 4px;
+    font-family:'Oswald';
+    font-size:16px;
+    letter-spacing:0.02em;
+  }
+  .modal .m-sub{font-size:11.5px;color:#6b6350;margin:0 0 16px;}
+  .modal label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:#5a5342;
+    margin:12px 0 4px;
+  }
+  .modal input[type=text], .modal select, .modal input[type=number]{
+    width:100%;
+    padding:9px 10px;
+    border-radius:6px;
+    border:1px solid #d8cfb4;
+    background:var(--white);
+    font-family:'Noto Sans KR';
+    font-size:13px;
+    color:var(--ink);
+  }
+  .modal .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .modal .m-actions{
+    display:flex; justify-content:flex-end; gap:8px;
+    margin-top:20px;
+  }
+  .modal button{
+    font-family:'Noto Sans KR';
+    font-size:12.5px;
+    padding:9px 16px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+  }
+  .modal .btn-cancel{background:transparent; color:#6b6350;}
+  .modal .btn-save{background:var(--vermillion); color:#fff; font-weight:700;}
+  .modal .btn-save:hover{background:#c9411b;}
+
+  /* ---- Mini calendar filter ---- */
+  .mini-cal{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:4px;
+    margin-bottom:14px;
+  }
+  .cal-day{
+    position:relative;
+    padding:6px 0 5px;
+    border-radius:5px;
+    border:1px solid rgba(242,236,221,0.15);
+    background:rgba(255,255,255,0.03);
+    color:rgba(242,236,221,0.75);
+    font-family:'Oswald';
+    font-size:12px;
+    text-align:center;
+    cursor:pointer;
+  }
+  .cal-day:hover{border-color:var(--gold);}
+  .cal-day.active{background:var(--vermillion); border-color:var(--vermillion); color:#fff; font-weight:600;}
+  .cal-day .dot{
+    position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
+    width:3px; height:3px; border-radius:50%; background:var(--gold);
+  }
+  .cal-day.active .dot{background:#fff;}
+  .cal-clear{
+    display:block;
+    width:100%;
+    text-align:center;
+    font-size:10.5px;
+    color:rgba(242,236,221,0.4);
+    background:none; border:none;
+    cursor:pointer;
+    margin:-6px 0 14px;
+    text-decoration:underline;
+  }
+  .cal-clear:hover{color:var(--gold);}
+
+  .pool-section-title{
+    font-family:'Oswald';
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(242,236,221,0.45);
+    margin:18px 0 8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .pool-section-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:rgba(242,236,221,0.12);
+  }
+  .empty-hint{font-size:12px;color:rgba(242,236,221,0.35); padding:4px 0 8px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>2026 아이치·나고야 아시안게임 일정표</h1>
+  <p class="sub">9/15(화) – 9/28(월) · 왼쪽에서 경기 티켓을 끌어다 시간표에 놓아보세요. 빈칸을 클릭하면 자유 일정도 추가할 수 있어요.</p>
+</header>
+
+<div class="legend">
+  <div id="legendItems" style="display:flex;gap:14px;flex-wrap:wrap;"></div>
+  <button id="resetBtn" style="font-family:'Oswald';font-size:10px;letter-spacing:0.06em;background:none;border:1px solid rgba(242,236,221,0.25);color:rgba(242,236,221,0.5);padding:3px 8px;border-radius:4px;cursor:pointer;margin-left:12px;">초기화</button>
+  <span class="save-status oswald" id="saveStatus"></span>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>일정 검색</h2>
+    <a class="ticket-site-link" href="https://generalsale.tickets-aichi-nagoya2026.org/?parentCategory=3" target="_blank" rel="noopener noreferrer">공식 티켓 사이트 열기 ↗</a>
+    <input class="search" id="searchBox" placeholder="제목·경기장·비고 검색">
+
+    <div class="mini-cal" id="miniCal"></div>
+    <button class="cal-clear" id="calClear">날짜 필터 해제</button>
+
+    <div class="pool-section-title">경기 <span id="gameCount" style="font-weight:400;letter-spacing:0;text-transform:none;"></span></div>
+    <div id="gamePool"></div>
+
+    <div class="pool-section-title">기타</div>
+    <div id="otherPool"></div>
+
+    <button class="add-free" id="addFreeBtn">+ 자유 일정 직접 추가</button>
+    <div class="note">
+      * 경기 카드 259개는 "전체경기일정 최종 통합검증본"의 전체세션 시트(전 종목, 9/15~9/28) 전부예요. 금색 테두리 + "내 티켓" 배지가 있는 카드가 이미 구매하신 티켓이고요, 별도 색상이 없는 종목은 이름 기준으로 자동 배정된 색이에요.<br><br>
+      * 세션 소요시간은 실제 경기 1개가 아니라 티켓 판매 세션(여러 경기 묶음) 전체 시간이라 카드가 길게 표시될 수 있어요.<br><br>
+      * 이동시간은 <b>실시간 대중교통 경로가 아니라 추정치</b>예요. 아티팩트 안에서는 구글맵 같은 외부 경로 API를 호출할 수 없어서, 경기장 간 직선거리에 평균 이동속도(환승·대기 포함 약 22km/h) + 기본 환승시간(12분)을 더해 계산했어요. 실제 노선·환승 횟수에 따라 꽤 달라질 수 있으니 여유시간이 빠듯한 날은 꼭 실제 경로를 따로 확인하세요. 좌표도 시/구 단위 대략치입니다.
+    </div>
+  </aside>
+
+  <main class="grid-wrap">
+    <div id="gridWrap"></div>
+  </main>
+</div>
+
+<script>
+const START_DATE = new Date(2026,8,15); // Sep 15 2026
+const DAYS = 14;
+const HOUR_START = 8;
+const HOUR_END = 24;
+const ROW_H = 46;
+
+// venues with approximate lat/lng for travel-time estimation (근사치, 시/구 단위)
+const VENUES = {
+  "아이치 국제 아레나(IG ARENA)": {lat:35.1215, lng:136.9367},
+  "Aichi International Arena": {lat:35.1215, lng:136.9367},
+  "킨조후토역 앞 특설코트": {lat:35.0838, lng:136.8792},
+  "Kinjo Futo Station Square Venue": {lat:35.0838, lng:136.8792},
+  "지브리파크": {lat:35.1836, lng:137.0559},
+  "주부국제공항": {lat:34.8584, lng:136.8054},
+  "메이에키 숙소": {lat:35.1709, lng:136.8815},
+  "사카에 숙소": {lat:35.1705, lng:136.9066},
+  "도요하시역 숙소": {lat:34.7692, lng:137.3914},
+  "ENTRIO": {lat:35.0833, lng:137.1560},
+  "Ichinomiya City Municipal Gymnasium": {lat:35.3039, lng:136.8036},
+  "Kasugai City Gymnasium": {lat:35.2477, lng:136.9727},
+  "Okazaki Chuo Sogo Park Baseball Stadium": {lat:34.9526, lng:137.1751},
+  "Okazaki Chuo Sogo Park Gymnasium": {lat:34.9526, lng:137.1751},
+  "Park Arena Komaki": {lat:35.2836, lng:136.9122},
+  "Toyohashi Municipal Baseball Stadium": {lat:34.7692, lng:137.3914},
+  "Aichi Prefectural General Shooting Gallery": {lat:35.2028, lng:137.0398},
+  "Aichi Prefectural Martial Arts Hall": {lat:35.1857, lng:136.9007},
+  "Aichi Sky Expo": {lat:34.8580, lng:136.8046},
+  "Aichi Sky Expo Hall B": {lat:34.8580, lng:136.8046},
+  "Aichi Sky Expo Hall C": {lat:34.8580, lng:136.8046},
+  "Aichi Sky Expo Hall D": {lat:34.8580, lng:136.8046},
+  "Aichi Sky Expo Hall F": {lat:34.8580, lng:136.8046},
+  "Anjo Softball Ground": {lat:34.9578, lng:137.0823},
+  "Anjo Sports Park": {lat:34.9578, lng:137.0823},
+  "Equestrian Park": {lat:35.1780, lng:137.0500},
+  "Gamagori City Triathlon Venue": {lat:34.8280, lng:137.2210},
+  "Gifu Prefectural Green Stadium": {lat:35.4331, lng:136.7524},
+  "Hekinan Ryokuchi Beach Court": {lat:34.8912, lng:136.9982},
+  "Kaiyoh Yacht Harbor": {lat:34.8280, lng:137.2210},
+  "Korogi Athletic Park": {lat:34.7692, lng:137.3914},
+  "Miyoshi Lake Canoe Course": {lat:35.1167, lng:137.0672},
+  "Nagaragawa International Regatta Course": {lat:35.4478, lng:136.7758},
+  "Nagoya City General Gymnasium [Rainbow Hall]": {lat:35.1587, lng:136.9330},
+  "Nagoya City General Gymnasium [Rainbow Pool]": {lat:35.1587, lng:136.9330},
+  "Nagoya City Higashiyama Park Tennis Center": {lat:35.1567, lng:136.9686},
+  "Nagoya City Inae Sports Center": {lat:35.1400, lng:136.8600},
+  "Nagoya City Minato Soccer Field": {lat:35.1039, lng:136.8748},
+  "Nagoya City Mizuho Park Athletic Stadium": {lat:35.1265, lng:136.9394},
+  "Nagoya City Mizuho Park Gymnasium": {lat:35.1265, lng:136.9394},
+  "Nagoya City Mizuho Park Rugby Field": {lat:35.1265, lng:136.9394},
+  "Nagoya City Trade and Industry Center": {lat:35.1815, lng:136.9066},
+  "Nagoya Kinjo-Futo Arena": {lat:35.0838, lng:136.8792},
+  "Nagoya Velodrome BMX Race Course": {lat:35.1330, lng:136.9870},
+  "Nishio Gymnasium": {lat:34.8574, lng:137.0555},
+  "Pacific Long Beach": {lat:34.6000, lng:138.2167},
+  "SKY HALL TOYOTA": {lat:35.0850, lng:137.1560},
+  "TOYOTA STADIUM": {lat:35.0836, lng:137.1564},
+  "ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center": {lat:34.7108, lng:137.7264},
+  "Tokai Citizen Gymnasium": {lat:35.0167, lng:136.9000},
+  "Tokyo Aquatics Centre": {lat:35.6762, lng:139.7864},
+  "Toyohashi Gymnasium": {lat:34.7692, lng:137.3914},
+  "WAVE STADIUM KARIYA": {lat:34.9853, lng:137.0016},
+};
+
+// ---- 확정 개인 일정 (항공편·숙소·관광) ----
+let ticketPool = [
+  {id:"g1", category:"other", personal:true, kind:"flight", title:"제주항공 7C1201", meta:"인천→나고야(주부) 도착", venue:"주부국제공항", date:0, startHour:9.5, duration:1},
+  {id:"g2", category:"other", personal:true, kind:"hotel", title:"숙소 체크인 (메이에키)", meta:"2-chōme-8-2 Meieki, Nagoya, Aichi 451-0045", venue:"메이에키 숙소", date:0, startHour:12, duration:1},
+  {id:"g4", category:"other", personal:true, kind:"etc", title:"지브리파크 관람", meta:"", venue:"지브리파크", date:2, startHour:11, duration:4},
+  {id:"g14", category:"other", personal:true, kind:"hotel", title:"숙소 이동 (사카에)", meta:"저스트 인 프리미엄 나고야-에키 · 1-13-9 Marunouchi Nakaku, 사카에, 나고야", venue:"사카에 숙소", date:11, startHour:15, duration:1},
+  {id:"g15", category:"other", personal:true, kind:"hotel", title:"숙소 이동 (도요하시역)", meta:"저스트 인 프리미엄 도요하시 스테이션 신칸센구치 · 31-2 Shirakawa-cho, 441-8021 토요하시", venue:"도요하시역 숙소", date:12, startHour:15, duration:1},
+  {id:"g17", category:"other", personal:true, kind:"flight", title:"제주항공 7C1204", meta:"나고야(주부)→인천 출발", venue:"주부국제공항", date:13, startHour:18, duration:1},
+  {id:"s1021", category:"other", kind:"facility", title:"라운지 이용권 (OVH02)", meta:"Lounge Access Hours   1st FLOOR：11:00～21:00", venue:"OAW HOSPITALITY LOUNGE", date:3, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1026", category:"other", kind:"facility", title:"부대시설 (APL02)", meta:"Premium plus", venue:"Premium plus (Tokoname Ware Maneki-neko)", date:4, startHour:0.0, duration:23.98, mine:false},
+  {id:"s1027", category:"other", kind:"facility", title:"부대시설 (OUP01)", meta:"OUEN plus (Asian Games)", venue:"OUEN plus", date:4, startHour:0.0, duration:22.0, mine:false},
+  {id:"s1029", category:"other", kind:"facility", title:"부대시설 (OVH03)", meta:"Lounge Access Hours", venue:"OAW HOSPITALITY LOUNGE", date:4, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1030", category:"other", kind:"ceremony", title:"개회식 (OOC01)", meta:"Opening Ceremony", venue:"Nagoya City Mizuho Park Athletic Stadium", date:4, startHour:18.0, duration:2.0, mine:false},
+  {id:"s1049", category:"other", kind:"facility", title:"라운지 이용권 (OVH04)", meta:"Lounge Access Hours   1st FLOOR：11:00～21:00 ／Please note that no Medalist Celebration is scheduled for Sunday, September 20.", venue:"OAW HOSPITALITY LOUNGE", date:5, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1080", category:"other", kind:"facility", title:"라운지 이용권 (OVH05)", meta:"Lounge Access Hours   1st FLOOR：11:00～21:00", venue:"OAW HOSPITALITY LOUNGE", date:6, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1161", category:"other", kind:"facility", title:"라운지 이용권 (OVH09)", meta:"Lounge Access Hours", venue:"OAW HOSPITALITY LOUNGE", date:10, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1180", category:"other", kind:"facility", title:"1일 자유이용권 (SET01)", meta:"Fencing / Skateboarding / Esports / BMX Freestyle", venue:"Aichi Sky Expo", date:11, startHour:8.0, duration:12.0, mine:false},
+  {id:"s1196", category:"other", kind:"facility", title:"라운지 이용권 (OVH10)", meta:"Lounge Access Hours", venue:"OAW HOSPITALITY LOUNGE", date:11, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1248", category:"other", kind:"facility", title:"라운지 이용권 (OVH12)", meta:"Lounge Access Hours", venue:"OAW HOSPITALITY LOUNGE", date:13, startHour:11.0, duration:6.0, mine:false},
+  // ---- 경기 세션 (전체경기일정 최종 통합검증본 · 전 종목 259세션, 9/15~9/28, 세션내용 한국어 번역) ----
+  // mine:true = 이미 구매하신 티켓 (BKB06·BKB08·BKB10·BBL03·BBL22·BK304·BK306·BK307·BK308·BK309·BK310)
+  {id:"s1000", category:"game", kind:"sport", title:"축구 (FBL06)", meta:"남자 예선 (경기 2개)", venue:"Nagoya City Minato Soccer Field", date:0, startHour:15.5, duration:5.5, mine:false, sportLabel:"축구"},
+  {id:"s1001", category:"game", kind:"sport", title:"축구 (FBL05)", meta:"남자 예선 (경기 1개)", venue:"Nagoya City Mizuho Park Rugby Field", date:0, startHour:19.5, duration:2.0, mine:false, sportLabel:"축구"},
+  {id:"s1002", category:"game", kind:"basketball5", title:"농구(5x5) (BKB06)", meta:"남자 8강 (경기 4개)", venue:"Aichi International Arena", date:1, startHour:10.0, duration:11.25, mine:true},
+  {id:"s1003", category:"game", kind:"sport", title:"근대5종 (MPN01)", meta:"여자 Fencing - 시딩 라운드", venue:"Anjo Sports Park", date:1, startHour:10.0, duration:3.0, mine:false, sportLabel:"근대5종"},
+  {id:"s1004", category:"game", kind:"volleyball", title:"배구 (VVO01)", meta:"여자 1라운드 (경기 4개)", venue:"Park Arena Komaki", date:1, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1005", category:"game", kind:"volleyball", title:"배구 (VVO02)", meta:"여자 1라운드 (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:1, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1006", category:"game", kind:"sport", title:"축구 (FBL08)", meta:"남자 예선 (경기 2개)", venue:"WAVE STADIUM KARIYA", date:1, startHour:14.0, duration:7.0, mine:false, sportLabel:"축구"},
+  {id:"s1007", category:"game", kind:"sport", title:"근대5종 (MPN02)", meta:"남자 Fencing - 시딩 라운드", venue:"Anjo Sports Park", date:1, startHour:14.5, duration:3.0, mine:false, sportLabel:"근대5종"},
+  {id:"s1008", category:"game", kind:"sport", title:"축구 (FBL07)", meta:"남자 예선 (경기 2개)", venue:"TOYOTA STADIUM", date:1, startHour:16.0, duration:5.5, mine:false, sportLabel:"축구"},
+  {id:"s1009", category:"game", kind:"sport", title:"근대5종 (MPN03)", meta:"여자 준결승 A조", venue:"Anjo Sports Park", date:2, startHour:10.0, duration:1.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1010", category:"game", kind:"volleyball", title:"배구 (VVO03)", meta:"여자 1라운드 (경기 4개)", venue:"Park Arena Komaki", date:2, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1011", category:"game", kind:"volleyball", title:"배구 (VVO04)", meta:"여자 1라운드 (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:2, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1012", category:"game", kind:"basketball5", title:"농구(5x5) (BKB07)", meta:"여자 조별리그 (경기 3개)", venue:"Aichi International Arena", date:2, startHour:13.0, duration:8.25, mine:false},
+  {id:"s1013", category:"game", kind:"sport", title:"근대5종 (MPN04)", meta:"여자 준결승 B조", venue:"Anjo Sports Park", date:2, startHour:15.0, duration:1.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1014", category:"game", kind:"sport", title:"크리켓(T20) (CKT03)", meta:"여자 8강", venue:"Korogi Athletic Park", date:3, startHour:9.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1015", category:"game", kind:"sport", title:"하키 (HOC01)", meta:"여자 조별리그 A/B Match (경기 4개)／남자 조별리그 A/B Match (경기 2개)", venue:"Gifu Prefectural Green Stadium", date:3, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1016", category:"game", kind:"sport", title:"소프트테니스 (TST01)", meta:"남자 단체전 ／ 예선～ ／ 8강 ／ 여자 단체전 ／ 예선～ ／ 8강", venue:"Nagoya City Higashiyama Park Tennis Center", date:3, startHour:9.0, duration:9.75, mine:false, sportLabel:"소프트테니스"},
+  {id:"s1017", category:"game", kind:"basketball5", title:"농구(5x5) (BKB08)", meta:"여자 1라운드 (경기 2개) ／ 남자 준결승 (경기 2개)", venue:"Aichi International Arena", date:3, startHour:10.0, duration:11.25, mine:true},
+  {id:"s1018", category:"game", kind:"sport", title:"근대5종 (MPN05)", meta:"남자 준결승 A조 (Fencing – 다이렉트 엘리미네이션 ／ 장애물 ／ 수영 ／ 레이저런)", venue:"Anjo Sports Park", date:3, startHour:10.0, duration:1.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1019", category:"game", kind:"volleyball", title:"배구 (VVO05)", meta:"여자 1라운드 (경기 4개)", venue:"Park Arena Komaki", date:3, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1020", category:"game", kind:"volleyball", title:"배구 (VVO06)", meta:"여자 1라운드 (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:3, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1021", category:"other", kind:"facility", title:"라운지 이용권 (OVH02)", meta:"라운지 이용 시간   1st FLOOR：11:00～21:00", venue:"OAW HOSPITALITY LOUNGE", date:3, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1022", category:"game", kind:"sport", title:"크리켓(T20) (CKT04)", meta:"여자 8강", venue:"Korogi Athletic Park", date:3, startHour:14.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1023", category:"game", kind:"sport", title:"근대5종 (MPN06)", meta:"남자 준결승 B조 (Fencing – 다이렉트 엘리미네이션 ／ 장애물 ／ 수영 ／ 레이저런)", venue:"Anjo Sports Park", date:3, startHour:15.0, duration:1.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1024", category:"game", kind:"sport", title:"축구 (FBL14)", meta:"남자 예선 (경기 2개)", venue:"Nagoya City Minato Soccer Field", date:3, startHour:15.5, duration:5.5, mine:false, sportLabel:"축구"},
+  {id:"s1025", category:"game", kind:"sport", title:"축구 (FBL13)", meta:"남자 예선 (경기 1개)", venue:"Nagoya City Mizuho Park Rugby Field", date:3, startHour:19.5, duration:2.0, mine:false, sportLabel:"축구"},
+  {id:"s1026", category:"other", kind:"facility", title:"부대시설 (APL02)", meta:"Premium plus", venue:"Premium plus (Tokoname Ware Maneki-neko)", date:4, startHour:0.0, duration:23.98, mine:false},
+  {id:"s1027", category:"other", kind:"facility", title:"부대시설 (OUP01)", meta:"OUEN plus (Asian Games)", venue:"OUEN plus", date:4, startHour:0.0, duration:22.0, mine:false},
+  {id:"s1028", category:"game", kind:"basketball5", title:"농구(5x5) (BKB09)", meta:"여자 조별리그 (경기 1개)", venue:"Aichi International Arena", date:4, startHour:10.0, duration:4.25, mine:false},
+  {id:"s1029", category:"other", kind:"facility", title:"부대시설 (OVH03)", meta:"라운지 이용 시간", venue:"OAW HOSPITALITY LOUNGE", date:4, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1030", category:"other", kind:"ceremony", title:"개회식 (OOC01)", meta:"Opening 시상식", venue:"Nagoya City Mizuho Park Athletic Stadium", date:4, startHour:18.0, duration:2.0, mine:false},
+  {id:"s1031", category:"game", kind:"sport", title:"트라이애슬론 (TRI01)", meta:"남자 개인전 ／ 여자 개인전 / 메달", venue:"Gamagori City Triathlon Venue", date:5, startHour:8.5, duration:3.83, mine:false, sportLabel:"트라이애슬론"},
+  {id:"s1032", category:"game", kind:"sport", title:"크리켓(T20) (CKT05)", meta:"여자 준결승", venue:"Korogi Athletic Park", date:5, startHour:9.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1033", category:"game", kind:"sport", title:"하키 (HOC02)", meta:"남자 조별리그 A/B Match (경기 4개)／여자 조별리그 A/B Match (경기 2개)", venue:"Gifu Prefectural Green Stadium", date:5, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1034", category:"game", kind:"sport", title:"조정 (ROW01)", meta:"남자 Single Sculls 예선(히트)​ / 남자 Double Sculls 예선(히트)​ / 남자 Pair 예선(히트)​ / 남자 Four 예선(히트)​ / 여자 Four 예선(히트) / Lightweight 여자 Single Sculls 예선(히트)​ / Lightweight 여자 Double Sculls 예선(히트) / ​남자 Single Sculls 8강s​ / 남자 Double Sculls 8강s​", venue:"Nagaragawa International Regatta Course", date:5, startHour:9.0, duration:3.0, mine:false, sportLabel:"조정"},
+  {id:"s1035", category:"game", kind:"sport", title:"세팍타크로 (SEW01)", meta:"예선 ／ 남자 단체전 Regu Event", venue:"Nagoya City Mizuho Park Gymnasium", date:5, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1036", category:"game", kind:"sport", title:"사격 (SHO01)", meta:"여자 10m Air Rifle 예선／여자 10m Air Rifle 결승／여자 10m Air Rifle 시상식", venue:"Aichi Prefectural General Shooting Gallery", date:5, startHour:9.0, duration:7.0, mine:false, sportLabel:"사격"},
+  {id:"s1037", category:"game", kind:"sport", title:"소프트테니스 (TST02)", meta:"남자 단체전 ／ 준결승～결승 ／ 여자 단체전 ／ 준결승～결승 / 메달", venue:"Nagoya City Higashiyama Park Tennis Center", date:5, startHour:9.0, duration:11.25, mine:false, sportLabel:"소프트테니스"},
+  {id:"s1038", category:"game", kind:"sport", title:"비치발리볼 (VBV01)", meta:"남자 or 여자 Group matches (경기 6개)", venue:"Hekinan Ryokuchi Beach Court", date:5, startHour:9.0, duration:7.0, mine:false, sportLabel:"비치발리볼"},
+  {id:"s1039", category:"game", kind:"sport", title:"우슈 (WSU01)", meta:"남자 Changquan – 결승 ／ 여자 Taijiquan＆Taijijian – 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:5, startHour:9.0, duration:7.5, mine:false, sportLabel:"우슈"},
+  {id:"s1040", category:"game", kind:"badminton", title:"배드민턴 (BDM01)", meta:"여자 단체전 1라운드 ／ 남자 단체전 1라운드", venue:"Ichinomiya City Municipal Gymnasium", date:5, startHour:9.5, duration:11.0, mine:false},
+  {id:"s1041", category:"game", kind:"basketball5", title:"농구(5x5) (BKB10)", meta:"여자 1라운드 (경기 2개) ／ 남자 3·4위전 ／ 남자 결승 / 메달", venue:"Aichi International Arena", date:5, startHour:10.0, duration:11.92, mine:true},
+  {id:"s1042", category:"game", kind:"sport", title:"가라테 (KTE01)", meta:"메달", venue:"Toyohashi Gymnasium", date:5, startHour:10.0, duration:9.17, mine:false, sportLabel:"가라테"},
+  {id:"s1043", category:"game", kind:"sport", title:"격투스포츠(MMA) (MMA01)", meta:"<예선> 남자 Modern -60kg ／ 여자 Modern -54kg ／ 남자 Traditional -65kg", venue:"Nagoya City Inae Sports Center", date:5, startHour:10.0, duration:3.0, mine:false, sportLabel:"격투스포츠(MMA)"},
+  {id:"s1044", category:"game", kind:"sport", title:"근대5종 (MPN07)", meta:"여자 결승·시상식 (Fencing – 다이렉트 엘리미네이션 ／ 장애물 ／ 수영 ／ 레이저런)", venue:"Anjo Sports Park", date:5, startHour:10.0, duration:2.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1045", category:"game", kind:"sport", title:"수영 (SWM01)", meta:"W. 200m Butterfly 예선(히트) / M. 200m 개인전 Medley 예선(히트) / W. 1500m Freestyle Timed 결승➀ / M. 100m Freestyle 예선(히트) / W. 50m Breaststroke 예선(히트) / M. 100m Backstroke 예선(히트) / W. 4×100m Freestyle Relay 예선(히트)", venue:"Tokyo Aquatics Centre", date:5, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1046", category:"game", kind:"sport", title:"탁구 (TTE01)", meta:"여자 단체전 조별리그 (조별리그 1라운드, 2) ／ 남자 단체전 조별리그 (조별리그 1라운드, 2)", venue:"SKY HALL TOYOTA", date:5, startHour:10.0, duration:12.0, mine:false, sportLabel:"탁구"},
+  {id:"s1047", category:"game", kind:"volleyball", title:"배구 (VVO07)", meta:"여자 Quarter 결승 ／ (경기 4개)", venue:"Park Arena Komaki", date:5, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1048", category:"game", kind:"volleyball", title:"배구 (VVO08)", meta:"여자 9th - 16th 순위 결정전 ／ (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:5, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1049", category:"other", kind:"facility", title:"라운지 이용권 (OVH04)", meta:"라운지 이용 시간   1st FLOOR：11:00～21:00 ／Please note that no 메달ist Celebration is scheduled for Sunday, September 20.", venue:"OAW HOSPITALITY LOUNGE", date:5, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1050", category:"game", kind:"handball", title:"핸드볼 (HBL01)", meta:"남자 예선 (경기 3개)", venue:"ENTRIO", date:5, startHour:13.5, duration:6.5, mine:false},
+  {id:"s1051", category:"game", kind:"handball", title:"핸드볼 (HBL02)", meta:"남자 예선 (경기 3개)", venue:"Kasugai City Gymnasium", date:5, startHour:13.5, duration:5.5, mine:false},
+  {id:"s1052", category:"game", kind:"sport", title:"크리켓(T20) (CKT06)", meta:"여자 준결승", venue:"Korogi Athletic Park", date:5, startHour:14.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1053", category:"game", kind:"sport", title:"축구 (FBL16)", meta:"남자 예선 (경기 2개)", venue:"WAVE STADIUM KARIYA", date:5, startHour:14.0, duration:7.0, mine:false, sportLabel:"축구"},
+  {id:"s1054", category:"game", kind:"sport", title:"세팍타크로 (SEW02)", meta:"예선 ／ 여자 단체전 Regu Event", venue:"Nagoya City Mizuho Park Gymnasium", date:5, startHour:14.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1055", category:"game", kind:"sport", title:"근대5종 (MPN08)", meta:"남자: 결승·시상식", venue:"Anjo Sports Park", date:5, startHour:14.5, duration:2.5, mine:false, sportLabel:"근대5종"},
+  {id:"s1056", category:"game", kind:"sport", title:"수구 (WPO01)", meta:"여자 Round Robin (경기 3개)", venue:"Nagoya City General Gymnasium [Rainbow Pool]", date:5, startHour:14.5, duration:4.75, mine:false, sportLabel:"수구"},
+  {id:"s1057", category:"game", kind:"sport", title:"격투스포츠 (MMA02)", meta:"예선", venue:"Nagoya City Inae Sports Center", date:5, startHour:16.0, duration:3.0, mine:false, sportLabel:"격투스포츠"},
+  {id:"s1058", category:"game", kind:"sport", title:"수영 (SWM02)", meta:"수영 결승 / 메달", venue:"Tokyo Aquatics Centre", date:5, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1059", category:"game", kind:"sport", title:"우슈 (WSU02)", meta:"남자/여자 Sanda 32강", venue:"Aichi Prefectural Martial Arts Hall", date:5, startHour:19.5, duration:2.0, mine:false, sportLabel:"우슈"},
+  {id:"s1060", category:"game", kind:"sport", title:"하키 (HOC03)", meta:"여자 조별리그 A/B Match (경기 6개)", venue:"Gifu Prefectural Green Stadium", date:6, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1061", category:"game", kind:"sport", title:"조정 (ROW02)", meta:"남자 Quadruple Sculls 예선(히트)​ / Lightweight 남자 Single Sculls 예선(히트)​ / Lightweight 남자 Double Sculls 예선(히트)​ / 여자 Single Sculls 예선(히트)​ / 여자 Double Sculls 예선(히트)​ / 여자 Pair 예선(히트)​ / 여자 Quadruple Sculls 예선(히트) / ​Lightweight 남자 Single Sculls 8강s​ / 여자 Single Sculls 8강s​", venue:"Nagaragawa International Regatta Course", date:6, startHour:9.0, duration:3.0, mine:false, sportLabel:"조정"},
+  {id:"s1062", category:"game", kind:"sport", title:"세팍타크로 (SEW03)", meta:"예선 ／ 남자 단체전 Regu Event", venue:"Nagoya City Mizuho Park Gymnasium", date:6, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1063", category:"game", kind:"sport", title:"사격 (SHO02)", meta:"남자 10m Air Rifle 예선／남자 10m Air Rifle 결승／남자 10m Air Rifle 시상식／여자 Skeet 예선 Day 1／남자 Skeet 예선 Day 1", venue:"Aichi Prefectural General Shooting Gallery", date:6, startHour:9.0, duration:7.0, mine:false, sportLabel:"사격"},
+  {id:"s1064", category:"game", kind:"sport", title:"소프트테니스 (TST03)", meta:"혼합복식 ／ 예선～결승 / 메달", venue:"Nagoya City Higashiyama Park Tennis Center", date:6, startHour:9.0, duration:10.0, mine:false, sportLabel:"소프트테니스"},
+  {id:"s1065", category:"game", kind:"sport", title:"비치발리볼 (VBV02)", meta:"남자 or 여자 Group matches (경기 6개)", venue:"Hekinan Ryokuchi Beach Court", date:6, startHour:9.0, duration:7.0, mine:false, sportLabel:"비치발리볼"},
+  {id:"s1066", category:"game", kind:"sport", title:"우슈 (WSU03)", meta:"여자 Changquan – 결승 ／ 남자 Taijiquan＆Taijijian – 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:6, startHour:9.0, duration:7.5, mine:false, sportLabel:"우슈"},
+  {id:"s1067", category:"game", kind:"badminton", title:"배드민턴 (BDM02)", meta:"여자 단체전 2라운드 ／ 남자 단체전 2라운드", venue:"Ichinomiya City Municipal Gymnasium", date:6, startHour:9.5, duration:11.0, mine:false},
+  {id:"s1068", category:"game", kind:"sport", title:"승마 (EQU01)", meta:"Eventing – Dressage Team & 개인전", venue:"Equestrian Park", date:6, startHour:9.5, duration:3.75, mine:false, sportLabel:"승마"},
+  {id:"s1069", category:"game", kind:"sport", title:"카바디 (KAB01)", meta:"남자 예선 ／ 여자 예선 ／ (경기 4개)", venue:"Tokai Citizen Gymnasium", date:6, startHour:9.5, duration:4.5, mine:false, sportLabel:"카바디"},
+  {id:"s1070", category:"game", kind:"sport", title:"트라이애슬론 (TRI02)", meta:"혼성 계주 / 메달", venue:"Gamagori City Triathlon Venue", date:6, startHour:9.5, duration:2.0, mine:false, sportLabel:"트라이애슬론"},
+  {id:"s1071", category:"game", kind:"sport", title:"기계체조 (GYM01)", meta:"남자 예선 ／ 남자 All-around 결승 ／ 시상식", venue:"Nagoya City General Gymnasium [Rainbow Hall]", date:6, startHour:10.0, duration:7.0, mine:false, sportLabel:"기계체조"},
+  {id:"s1072", category:"game", kind:"handball", title:"핸드볼 (HBL03)", meta:"남자 예선 (경기 5개)", venue:"ENTRIO", date:6, startHour:10.0, duration:11.5, mine:false},
+  {id:"s1073", category:"game", kind:"handball", title:"핸드볼 (HBL04)", meta:"남자 예선 (경기 1개) ／ 여자 예선 (경기 4개)", venue:"Kasugai City Gymnasium", date:6, startHour:10.0, duration:9.5, mine:false},
+  {id:"s1074", category:"game", kind:"sport", title:"가라테 (KTE02)", meta:"메달 ", venue:"Toyohashi Gymnasium", date:6, startHour:10.0, duration:9.67, mine:false, sportLabel:"가라테"},
+  {id:"s1075", category:"game", kind:"sport", title:"격투스포츠(MMA) (MMA03)", meta:"<Semi 결승> 남자 Modern -60kg ／ 여자 Modern -54kg ／ 남자 Traditional -65kg ／ 여자 Traditional -60kg ／ 남자 Modern -71kg ／ 남자 Traditional -77kg", venue:"Nagoya City Inae Sports Center", date:6, startHour:10.0, duration:3.0, mine:false, sportLabel:"격투스포츠(MMA)"},
+  {id:"s1076", category:"game", kind:"sport", title:"수영 (SWM03)", meta:"M. 50m Backstroke 예선(히트) / W. 50m Backstroke 예선(히트) / M. 50m Freestyle 예선(히트) / W. 200m Freestyle 예선(히트) / M. 100m Breaststroke 예선(히트) / W. 200m 개인전 Medley 예선(히트) / M. 4×200m Freestyle Relay 예선(히트)", venue:"Tokyo Aquatics Centre", date:6, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1077", category:"game", kind:"sport", title:"탁구 (TTE02)", meta:"여자 단체전 조별리그 (조별리그 3라운드) ／ 남자 단체전 조별리그 (조별리그 3라운드)", venue:"SKY HALL TOYOTA", date:6, startHour:10.0, duration:6.0, mine:false, sportLabel:"탁구"},
+  {id:"s1078", category:"game", kind:"volleyball", title:"배구 (VVO09)", meta:"여자 Semi 결승(경기 2개) ／ 여자 5-8th 순위 결정전(경기 2개)", venue:"Park Arena Komaki", date:6, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1079", category:"game", kind:"volleyball", title:"배구 (VVO10)", meta:"여자 9th - 16th 순위 결정전 ／ (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:6, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1080", category:"other", kind:"facility", title:"라운지 이용권 (OVH05)", meta:"라운지 이용 시간   1st FLOOR：11:00～21:00", venue:"OAW HOSPITALITY LOUNGE", date:6, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1081", category:"game", kind:"baseball", title:"야구 (BBL01)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:6, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1082", category:"game", kind:"baseball", title:"야구 (BBL02)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:6, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1083", category:"game", kind:"3x3", title:"3x3 농구 (BK301)", meta:"여자 (경기 4개) 조별리그 1라운드 ／ 남자 (경기 4개) 조별리그 1라운드", venue:"Kinjo Futo Station Square Venue", date:6, startHour:12.0, duration:3.33, mine:false},
+  {id:"s1084", category:"game", kind:"sport", title:"복싱 (BOX01)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:6, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1085", category:"game", kind:"sport", title:"세팍타크로 (SEW04)", meta:"예선 ／ 여자 단체전 Regu Event", venue:"Nagoya City Mizuho Park Gymnasium", date:6, startHour:14.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1086", category:"game", kind:"sport", title:"카바디 (KAB02)", meta:"남자 예선 ／ 여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:6, startHour:16.0, duration:4.33, mine:false, sportLabel:"카바디"},
+  {id:"s1087", category:"game", kind:"sport", title:"복싱 (BOX02)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:6, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1088", category:"game", kind:"sport", title:"수영 (SWM04)", meta:"M. 50m Backstroke 결승 / W. 50m Backstroke 결승 / M. 50m Freestyle 결승 / W. 200m Freestyle 결승 / M. 100m Breaststroke 결승 / W. 200m 개인전 Medley 결승 / M. 4×200m Freestyle Relay 결승 / 메달", venue:"Tokyo Aquatics Centre", date:6, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1089", category:"game", kind:"3x3", title:"3x3 농구 (BK302)", meta:"여자 (경기 4개) 조별리그 2라운드 ／ 남자 (경기 4개) 조별리그 2라운드", venue:"Kinjo Futo Station Square Venue", date:6, startHour:17.666666666666668, duration:3.33, mine:false},
+  {id:"s1090", category:"game", kind:"baseball", title:"야구 (BBL03)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:6, startHour:18.5, duration:3.0, mine:true},
+  {id:"s1091", category:"game", kind:"baseball", title:"야구 (BBL04)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:6, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1092", category:"game", kind:"sport", title:"탁구 (TTE03)", meta:"여자‘s 복식 (1라운드) ／ 남자 단체전 (Round of 32) ", venue:"SKY HALL TOYOTA", date:6, startHour:18.5, duration:3.67, mine:false, sportLabel:"탁구"},
+  {id:"s1093", category:"game", kind:"sport", title:"우슈 (WSU04)", meta:"남자 Sanda – 1/8결승 ／ 여자 Sanda – 1/8결승", venue:"Aichi Prefectural Martial Arts Hall", date:6, startHour:19.5, duration:2.0, mine:false, sportLabel:"우슈"},
+  {id:"s1094", category:"game", kind:"sport", title:"세팍타크로 (SEW05)", meta:"남자 단체전 Regu", venue:"Nagoya City Mizuho Park Gymnasium", date:7, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1095", category:"game", kind:"sport", title:"우슈 (WSU05)", meta:"남자/여자 Nanquan/Nangun/Nandao 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:7, startHour:9.0, duration:7.5, mine:false, sportLabel:"우슈"},
+  {id:"s1096", category:"game", kind:"sport", title:"카바디 (KAB03)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:7, startHour:9.5, duration:4.5, mine:false, sportLabel:"카바디"},
+  {id:"s1097", category:"game", kind:"sport", title:"수영 (SWM05)", meta:"수영 예선(히트)", venue:"Tokyo Aquatics Centre", date:7, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1098", category:"game", kind:"sport", title:"탁구 (TTE04)", meta:"여자/남자 Team 16강 / 혼합복식 R1-2", venue:"SKY HALL TOYOTA", date:7, startHour:10.0, duration:6.83, mine:false, sportLabel:"탁구"},
+  {id:"s1099", category:"game", kind:"baseball", title:"야구 (BBL05)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:7, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1100", category:"game", kind:"baseball", title:"야구 (BBL06)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:7, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1101", category:"game", kind:"3x3", title:"3x3 농구 (BK303)", meta:"여자/남자 조별리그 3라운드", venue:"Kinjo Futo Station Square Venue", date:7, startHour:12.0, duration:3.33, mine:false},
+  {id:"s1102", category:"game", kind:"sport", title:"복싱 (BOX03)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:7, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1103", category:"game", kind:"sport", title:"세팍타크로 (SEW06)", meta:"여자 단체전 Regu", venue:"Nagoya City Mizuho Park Gymnasium", date:7, startHour:14.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1104", category:"game", kind:"sport", title:"카바디 (KAB04)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:7, startHour:16.0, duration:4.33, mine:false, sportLabel:"카바디"},
+  {id:"s1105", category:"game", kind:"sport", title:"복싱 (BOX04)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:7, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1106", category:"game", kind:"sport", title:"수영 (SWM06)", meta:"수영 결승 / 메달", venue:"Tokyo Aquatics Centre", date:7, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1107", category:"game", kind:"3x3", title:"3x3 농구 (BK304)", meta:"여자/남자 조별리그 4라운드", venue:"Kinjo Futo Station Square Venue", date:7, startHour:17.666666666666668, duration:3.33, mine:true},
+  {id:"s1108", category:"game", kind:"baseball", title:"야구 (BBL07)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:7, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1109", category:"game", kind:"baseball", title:"야구 (BBL08)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:7, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1110", category:"game", kind:"sport", title:"탁구 (TTE05)", meta:"남자/여자 단체전 8강", venue:"SKY HALL TOYOTA", date:7, startHour:19.333333333333332, duration:2.5, mine:false, sportLabel:"탁구"},
+  {id:"s1111", category:"game", kind:"sport", title:"우슈 (WSU06)", meta:"남자/여자 Sanda 8강", venue:"Aichi Prefectural Martial Arts Hall", date:7, startHour:19.5, duration:2.0, mine:false, sportLabel:"우슈"},
+  {id:"s1112", category:"game", kind:"sport", title:"세팍타크로 (SEW07)", meta:"남자 단체전 Regu", venue:"Nagoya City Mizuho Park Gymnasium", date:8, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1113", category:"game", kind:"sport", title:"우슈 (WSU07)", meta:"남자/여자 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:8, startHour:9.0, duration:7.5, mine:false, sportLabel:"우슈"},
+  {id:"s1114", category:"game", kind:"sport", title:"카바디 (KAB05)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:8, startHour:9.5, duration:4.5, mine:false, sportLabel:"카바디"},
+  {id:"s1115", category:"game", kind:"sport", title:"수영 (SWM07)", meta:"수영 예선(히트)", venue:"Tokyo Aquatics Centre", date:8, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1116", category:"game", kind:"sport", title:"탁구 (TTE06)", meta:"혼합복식 R3-4 / 단식 R1 / 복식 R1", venue:"SKY HALL TOYOTA", date:8, startHour:10.0, duration:4.5, mine:false, sportLabel:"탁구"},
+  {id:"s1117", category:"game", kind:"baseball", title:"야구 (BBL09)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:8, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1118", category:"game", kind:"baseball", title:"야구 (BBL10)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:8, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1119", category:"game", kind:"3x3", title:"3x3 농구 (BK305)", meta:"여자/남자 조별리그 5라운드", venue:"Kinjo Futo Station Square Venue", date:8, startHour:12.0, duration:3.33, mine:false},
+  {id:"s1120", category:"game", kind:"sport", title:"복싱 (BOX05)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:8, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1121", category:"game", kind:"sport", title:"세팍타크로 (SEW08)", meta:"여자 단체전 Regu", venue:"Nagoya City Mizuho Park Gymnasium", date:8, startHour:14.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1122", category:"game", kind:"sport", title:"카바디 (KAB06)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:8, startHour:16.0, duration:4.33, mine:false, sportLabel:"카바디"},
+  {id:"s1123", category:"game", kind:"sport", title:"복싱 (BOX06)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:8, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1124", category:"game", kind:"sport", title:"수영 (SWM08)", meta:"수영 결승 / 메달", venue:"Tokyo Aquatics Centre", date:8, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1125", category:"game", kind:"sport", title:"탁구 (TTE07)", meta:"남자/여자 단체전 준결승", venue:"SKY HALL TOYOTA", date:8, startHour:17.0, duration:5.0, mine:false, sportLabel:"탁구"},
+  {id:"s1126", category:"game", kind:"3x3", title:"3x3 농구 (BK306)", meta:"여자/남자 조별리그 6라운드", venue:"Kinjo Futo Station Square Venue", date:8, startHour:17.666666666666668, duration:3.33, mine:true},
+  {id:"s1127", category:"game", kind:"baseball", title:"야구 (BBL11)", meta:"개막 라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:8, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1128", category:"game", kind:"baseball", title:"야구 (BBL12)", meta:"개막 라운드", venue:"Toyohashi Municipal Baseball Stadium", date:8, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1129", category:"game", kind:"sport", title:"우슈 (WSU08)", meta:"남자/여자 Sanda 준결승", venue:"Aichi Prefectural Martial Arts Hall", date:8, startHour:19.5, duration:2.0, mine:false, sportLabel:"우슈"},
+  {id:"s1130", category:"game", kind:"sport", title:"세팍타크로 (SEW09)", meta:"남자 단체전 Regu Semi결승", venue:"Nagoya City Mizuho Park Gymnasium", date:9, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1131", category:"game", kind:"sport", title:"카바디 (KAB07)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:9, startHour:9.5, duration:4.5, mine:false, sportLabel:"카바디"},
+  {id:"s1132", category:"game", kind:"sport", title:"우슈 (WSU09)", meta:"남자/여자 Sanda 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:9, startHour:9.5, duration:2.5, mine:false, sportLabel:"우슈"},
+  {id:"s1133", category:"game", kind:"sport", title:"수영 (SWM09)", meta:"수영 예선(히트)", venue:"Tokyo Aquatics Centre", date:9, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1134", category:"game", kind:"sport", title:"탁구 (TTE08)", meta:"남자 단식 R2 / 여자 복식 R2", venue:"SKY HALL TOYOTA", date:9, startHour:10.0, duration:4.17, mine:false, sportLabel:"탁구"},
+  {id:"s1135", category:"game", kind:"3x3", title:"3x3 농구 (BK307)", meta:"여자/남자 플레이인", venue:"Kinjo Futo Station Square Venue", date:9, startHour:12.0, duration:3.33, mine:true},
+  {id:"s1136", category:"game", kind:"sport", title:"복싱 (BOX07)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:9, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1137", category:"game", kind:"sport", title:"세팍타크로 (SEW10)", meta:"여자 단체전 Regu Semi결승", venue:"Nagoya City Mizuho Park Gymnasium", date:9, startHour:14.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1138", category:"game", kind:"sport", title:"카바디 (KAB08)", meta:"남자/여자 예선 (경기 4개)", venue:"Tokai Citizen Gymnasium", date:9, startHour:16.0, duration:4.33, mine:false, sportLabel:"카바디"},
+  {id:"s1139", category:"game", kind:"sport", title:"복싱 (BOX08)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:9, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1140", category:"game", kind:"sport", title:"수영 (SWM10)", meta:"수영 결승 / 메달", venue:"Tokyo Aquatics Centre", date:9, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1141", category:"game", kind:"sport", title:"탁구 (TTE09)", meta:"남자/여자 단체전 결승 / 시상식", venue:"SKY HALL TOYOTA", date:9, startHour:17.0, duration:5.5, mine:false, sportLabel:"탁구"},
+  {id:"s1142", category:"game", kind:"3x3", title:"3x3 농구 (BK308)", meta:"여자/남자 Quarter-finals", venue:"Kinjo Futo Station Square Venue", date:9, startHour:17.666666666666668, duration:3.33, mine:true},
+  {id:"s1143", category:"game", kind:"sport", title:"서핑 (SRF01)", meta:"Multi-day event (Sep 25–28)", venue:"Pacific Long Beach", date:10, startHour:7.0, duration:14.0, mine:false, sportLabel:"서핑"},
+  {id:"s1144", category:"game", kind:"sport", title:"크리켓(T20) (CKT11)", meta:"남자 예선", venue:"Korogi Athletic Park", date:10, startHour:9.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1145", category:"game", kind:"sport", title:"e스포츠 (ELS04)", meta:"Fighting Games Elimination", venue:"Aichi Sky Expo Hall D", date:10, startHour:9.0, duration:12.0, mine:false, sportLabel:"e스포츠"},
+  {id:"s1146", category:"game", kind:"sport", title:"펜싱 (FEN07)", meta:"남자 Foil Team / 여자 Epee Team 다이렉트 엘리미네이션", venue:"Aichi Sky Expo Hall F", date:10, startHour:9.0, duration:5.0, mine:false, sportLabel:"펜싱"},
+  {id:"s1147", category:"game", kind:"sport", title:"하키 (HOC07)", meta:"여자 조별리그 A/B (경기 6개)", venue:"Gifu Prefectural Green Stadium", date:10, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1148", category:"game", kind:"sport", title:"세팍타크로 (SEW11)", meta:"여자 단체전 Regu 결승 / 메달", venue:"Nagoya City Mizuho Park Gymnasium", date:10, startHour:9.0, duration:3.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1149", category:"game", kind:"sport", title:"스케이트보딩 (SKB02)", meta:"여자/남자 Park 결승 / 시상식", venue:"Aichi Sky Expo Hall B", date:10, startHour:9.0, duration:5.25, mine:false, sportLabel:"스케이트보딩"},
+  {id:"s1150", category:"game", kind:"sport", title:"비치발리볼 (VBV06)", meta:"남자/여자 Group matches (6)", venue:"Hekinan Ryokuchi Beach Court", date:10, startHour:9.0, duration:7.0, mine:false, sportLabel:"비치발리볼"},
+  {id:"s1151", category:"game", kind:"badminton", title:"배드민턴 (BDM06)", meta:"단식/복식 1라운드", venue:"Ichinomiya City Municipal Gymnasium", date:10, startHour:9.5, duration:11.0, mine:false},
+  {id:"s1152", category:"game", kind:"sport", title:"승마 (EQU04)", meta:"Dressage Team 결승 & 개인전 Qualifier", venue:"Equestrian Park", date:10, startHour:9.5, duration:7.83, mine:false, sportLabel:"승마"},
+  {id:"s1153", category:"game", kind:"sport", title:"육상 (ATH02)", meta:"메달", venue:"Nagoya City Mizuho Park Athletic Stadium", date:10, startHour:10.0, duration:3.67, mine:false, sportLabel:"육상"},
+  {id:"s1154", category:"game", kind:"sport", title:"카누/카약(스프린트) (CSP03)", meta:"준결승s / 결승 / 메달", venue:"Miyoshi Lake Canoe Course", date:10, startHour:10.0, duration:2.83, mine:false, sportLabel:"카누/카약(스프린트)"},
+  {id:"s1155", category:"game", kind:"sport", title:"사격 (SHO06)", meta:"혼성 Team Air Pistol / 남자 50m Rifle 3 positions", venue:"Aichi Prefectural General Shooting Gallery", date:10, startHour:10.0, duration:7.75, mine:false, sportLabel:"사격"},
+  {id:"s1156", category:"game", kind:"sport", title:"스쿼시 (SQU03)", meta:"혼합복식 / 단식 8강", venue:"Nagoya Kinjo-Futo Arena", date:10, startHour:10.0, duration:8.0, mine:false, sportLabel:"스쿼시"},
+  {id:"s1157", category:"game", kind:"sport", title:"수영 (SWM11)", meta:"수영 예선(히트)", venue:"Tokyo Aquatics Centre", date:10, startHour:10.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1158", category:"game", kind:"sport", title:"탁구 (TTE10)", meta:"혼합복식 QF/SF / 단식/복식", venue:"SKY HALL TOYOTA", date:10, startHour:10.0, duration:11.5, mine:false, sportLabel:"탁구"},
+  {id:"s1159", category:"game", kind:"sport", title:"역도 (WLF05)", meta:"여자 57kg/61kg B조", venue:"Nagoya City Trade and Industry Center", date:10, startHour:10.0, duration:2.0, mine:false, sportLabel:"역도"},
+  {id:"s1160", category:"game", kind:"handball", title:"핸드볼 (HBL09)", meta:"남자 예선 / 여자 준결승", venue:"ENTRIO", date:10, startHour:11.0, duration:9.0, mine:false},
+  {id:"s1161", category:"other", kind:"facility", title:"라운지 이용권 (OVH09)", meta:"라운지 이용 시간", venue:"OAW HOSPITALITY LOUNGE", date:10, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1162", category:"game", kind:"baseball", title:"야구 (BBL13)", meta:"순위 결정전", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:10, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1163", category:"game", kind:"baseball", title:"야구 (BBL14)", meta:"순위 결정전", venue:"Toyohashi Municipal Baseball Stadium", date:10, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1164", category:"game", kind:"sport", title:"복싱 (BOX09)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:10, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1165", category:"game", kind:"handball", title:"핸드볼 (HBL10)", meta:"남자 예선 (경기 4개)", venue:"Kasugai City Gymnasium", date:10, startHour:12.5, duration:7.5, mine:false},
+  {id:"s1166", category:"game", kind:"3x3", title:"3x3 농구 (BK309)", meta:"여자/남자 준결승", venue:"Kinjo Futo Station Square Venue", date:10, startHour:13.0, duration:1.67, mine:true},
+  {id:"s1167", category:"game", kind:"sport", title:"카바디 (KAB09)", meta:"남자/여자 준결승 (경기 2개)", venue:"Tokai Citizen Gymnasium", date:10, startHour:13.0, duration:2.0, mine:false, sportLabel:"카바디"},
+  {id:"s1168", category:"game", kind:"sport", title:"역도 (WLF06)", meta:"여자 57kg/61kg A조 / 시상식", venue:"Nagoya City Trade and Industry Center", date:10, startHour:13.5, duration:5.83, mine:false, sportLabel:"역도"},
+  {id:"s1169", category:"game", kind:"sport", title:"크리켓(T20) (CKT12)", meta:"남자 예선", venue:"Korogi Athletic Park", date:10, startHour:14.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1170", category:"game", kind:"sport", title:"세팍타크로 (SEW12)", meta:"남자 단체전 Regu 결승 / Ceremonies", venue:"Nagoya City Mizuho Park Gymnasium", date:10, startHour:14.0, duration:4.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1171", category:"game", kind:"sport", title:"펜싱 (FEN08)", meta:"Team 준결승s / 결승 / 시상식", venue:"Aichi Sky Expo Hall F", date:10, startHour:15.0, duration:6.0, mine:false, sportLabel:"펜싱"},
+  {id:"s1172", category:"game", kind:"sport", title:"복싱 (BOX10)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:10, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1173", category:"game", kind:"sport", title:"수영 (SWM12)", meta:"수영 결승 / 메달", venue:"Tokyo Aquatics Centre", date:10, startHour:17.0, duration:2.0, mine:false, sportLabel:"수영"},
+  {id:"s1174", category:"game", kind:"sport", title:"육상 (ATH03)", meta:"메달", venue:"Nagoya City Mizuho Park Athletic Stadium", date:10, startHour:17.666666666666668, duration:4.83, mine:false, sportLabel:"육상"},
+  {id:"s1175", category:"game", kind:"3x3", title:"3x3 농구 (BK310)", meta:"여자/남자 3위 결정전 / 결승 / 메달", venue:"Kinjo Futo Station Square Venue", date:10, startHour:18.0, duration:2.58, mine:true},
+  {id:"s1176", category:"game", kind:"sport", title:"카바디 (KAB10)", meta:"남자/여자 준결승", venue:"Tokai Citizen Gymnasium", date:10, startHour:18.0, duration:2.0, mine:false, sportLabel:"카바디"},
+  {id:"s1177", category:"game", kind:"baseball", title:"야구 (BBL15)", meta:"슈퍼라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:10, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1178", category:"game", kind:"baseball", title:"야구 (BBL16)", meta:"슈퍼라운드", venue:"Toyohashi Municipal Baseball Stadium", date:10, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1179", category:"game", kind:"sport", title:"육상 (ATH04)", meta:"메달", venue:"Nagoya City Mizuho Park Athletic Stadium", date:11, startHour:7.5, duration:5.0, mine:false, sportLabel:"육상"},
+  {id:"s1180", category:"other", kind:"facility", title:"1일 자유이용권 (SET01)", meta:"Fencing / Skateboarding / Esports / BMX Freestyle", venue:"Aichi Sky Expo", date:11, startHour:8.0, duration:12.0, mine:false},
+  {id:"s1181", category:"game", kind:"sport", title:"크리켓(T20) (CKT13)", meta:"남자 예선", venue:"Korogi Athletic Park", date:11, startHour:9.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1182", category:"game", kind:"sport", title:"e스포츠 (ELS05)", meta:"Puyo Puyo Champions / 메달", venue:"Aichi Sky Expo Hall D", date:11, startHour:9.0, duration:5.0, mine:false, sportLabel:"e스포츠"},
+  {id:"s1183", category:"game", kind:"sport", title:"펜싱 (FEN09)", meta:"여자 Foil / 남자 Sabre Team 다이렉트 엘리미네이션", venue:"Aichi Sky Expo Hall F", date:11, startHour:9.0, duration:4.67, mine:false, sportLabel:"펜싱"},
+  {id:"s1184", category:"game", kind:"sport", title:"하키 (HOC08)", meta:"남자 조별리그 A/B (경기 6개)", venue:"Gifu Prefectural Green Stadium", date:11, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1185", category:"game", kind:"sport", title:"소프트볼 (SBL01)", meta:"예선", venue:"Anjo Softball Ground", date:11, startHour:9.0, duration:8.25, mine:false, sportLabel:"소프트볼"},
+  {id:"s1186", category:"game", kind:"sport", title:"사격 (SHO07)", meta:"여자 50m Rifle 3 positions / 메달", venue:"Aichi Prefectural General Shooting Gallery", date:11, startHour:9.0, duration:7.0, mine:false, sportLabel:"사격"},
+  {id:"s1187", category:"game", kind:"sport", title:"스케이트보딩 (SKB03)", meta:"여자/남자 Street Qualifier", venue:"Aichi Sky Expo Hall B", date:11, startHour:9.0, duration:13.0, mine:false, sportLabel:"스케이트보딩"},
+  {id:"s1188", category:"game", kind:"sport", title:"비치발리볼 (VBV07)", meta:"남자/여자 Group matches (6)", venue:"Hekinan Ryokuchi Beach Court", date:11, startHour:9.0, duration:7.0, mine:false, sportLabel:"비치발리볼"},
+  {id:"s1189", category:"game", kind:"badminton", title:"배드민턴 (BDM07)", meta:"단식/복식 2라운드", venue:"Ichinomiya City Municipal Gymnasium", date:11, startHour:9.5, duration:11.0, mine:false},
+  {id:"s1190", category:"game", kind:"sport", title:"사이클(BMX 프리스타일) (BMF01)", meta:"여자/남자 Qualifier", venue:"Aichi Sky Expo Hall C", date:11, startHour:9.5, duration:5.0, mine:false, sportLabel:"사이클(BMX 프리스타일)"},
+  {id:"s1191", category:"game", kind:"sport", title:"승마 (EQU05)", meta:"Dressage – 개인전 Qualifier", venue:"Equestrian Park", date:11, startHour:9.5, duration:7.33, mine:false, sportLabel:"승마"},
+  {id:"s1192", category:"game", kind:"sport", title:"카누/카약(스프린트) (CSP04)", meta:"준결승s / 결승 / 메달", venue:"Miyoshi Lake Canoe Course", date:11, startHour:10.0, duration:2.83, mine:false, sportLabel:"카누/카약(스프린트)"},
+  {id:"s1193", category:"game", kind:"sport", title:"다이빙 (DIV01)", meta:"Synchronised Platform / 3m Springboard / 메달", venue:"Tokyo Aquatics Centre", date:11, startHour:10.0, duration:5.0, mine:false, sportLabel:"다이빙"},
+  {id:"s1194", category:"game", kind:"sport", title:"탁구 (TTE11)", meta:"남자/여자 단식 4라운드", venue:"SKY HALL TOYOTA", date:11, startHour:10.0, duration:3.0, mine:false, sportLabel:"탁구"},
+  {id:"s1195", category:"game", kind:"sport", title:"역도 (WLF07)", meta:"남자 70kg/75kg B조", venue:"Nagoya City Trade and Industry Center", date:11, startHour:10.0, duration:2.0, mine:false, sportLabel:"역도"},
+  {id:"s1196", category:"other", kind:"facility", title:"라운지 이용권 (OVH10)", meta:"라운지 이용 시간", venue:"OAW HOSPITALITY LOUNGE", date:11, startHour:11.0, duration:10.0, mine:false},
+  {id:"s1197", category:"game", kind:"sport", title:"요트 (SAL01)", meta:"Boys/Girls Skiff", venue:"Kaiyoh Yacht Harbor", date:11, startHour:11.0, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1198", category:"game", kind:"sport", title:"아티스틱 스위밍 (SWA01)", meta:"여자 Duet Technical", venue:"ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center", date:11, startHour:11.0, duration:1.5, mine:false, sportLabel:"아티스틱 스위밍"},
+  {id:"s1199", category:"game", kind:"baseball", title:"야구 (BBL17)", meta:"순위 결정전", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:11, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1200", category:"game", kind:"baseball", title:"야구 (BBL18)", meta:"순위 결정전", venue:"Toyohashi Municipal Baseball Stadium", date:11, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1201", category:"game", kind:"sport", title:"복싱 (BOX11)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:11, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1202", category:"game", kind:"sport", title:"스쿼시 (SQU04)", meta:"혼합복식 / 단식 준결승s", venue:"Nagoya Kinjo-Futo Arena", date:11, startHour:12.0, duration:5.5, mine:false, sportLabel:"스쿼시"},
+  {id:"s1203", category:"game", kind:"sport", title:"카바디 (KAB11)", meta:"여자 결승 / 시상식", venue:"Tokai Citizen Gymnasium", date:11, startHour:13.0, duration:1.75, mine:false, sportLabel:"카바디"},
+  {id:"s1204", category:"game", kind:"sport", title:"요트 (SAL02)", meta:"남자/여자 Skiff / 혼성 Dinghy", venue:"Kaiyoh Yacht Harbor", date:11, startHour:13.5, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1205", category:"game", kind:"sport", title:"역도 (WLF08)", meta:"남자 70kg/75kg A조 / 시상식", venue:"Nagoya City Trade and Industry Center", date:11, startHour:13.5, duration:5.83, mine:false, sportLabel:"역도"},
+  {id:"s1206", category:"game", kind:"sport", title:"크리켓(T20) (CKT14)", meta:"남자 예선", venue:"Korogi Athletic Park", date:11, startHour:14.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1207", category:"game", kind:"sport", title:"펜싱 (FEN10)", meta:"Team 준결승s / 결승 / 시상식", venue:"Aichi Sky Expo Hall F", date:11, startHour:15.166666666666666, duration:5.0, mine:false, sportLabel:"펜싱"},
+  {id:"s1208", category:"game", kind:"sport", title:"탁구 (TTE12)", meta:"복식/단식 QF / 혼합복식 결승", venue:"SKY HALL TOYOTA", date:11, startHour:15.5, duration:5.0, mine:false, sportLabel:"탁구"},
+  {id:"s1209", category:"game", kind:"sport", title:"e스포츠 (ELS06)", meta:"Fighting Games / 메달", venue:"Aichi Sky Expo Hall D", date:11, startHour:16.0, duration:4.0, mine:false, sportLabel:"e스포츠"},
+  {id:"s1210", category:"game", kind:"sport", title:"육상 (ATH05)", meta:"메달", venue:"Nagoya City Mizuho Park Athletic Stadium", date:11, startHour:17.0, duration:5.5, mine:false, sportLabel:"육상"},
+  {id:"s1211", category:"game", kind:"sport", title:"복싱 (BOX12)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:11, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1212", category:"game", kind:"sport", title:"아티스틱 스위밍 (SWA02)", meta:"혼성 Team Acrobatic", venue:"ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center", date:11, startHour:17.0, duration:1.5, mine:false, sportLabel:"아티스틱 스위밍"},
+  {id:"s1213", category:"game", kind:"sport", title:"카바디 (KAB12)", meta:"남자 결승 / 시상식", venue:"Tokai Citizen Gymnasium", date:11, startHour:18.0, duration:1.75, mine:false, sportLabel:"카바디"},
+  {id:"s1214", category:"game", kind:"baseball", title:"야구 (BBL19)", meta:"슈퍼라운드", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:11, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1215", category:"game", kind:"baseball", title:"야구 (BBL20)", meta:"슈퍼라운드", venue:"Toyohashi Municipal Baseball Stadium", date:11, startHour:18.5, duration:3.0, mine:false},
+  {id:"s1216", category:"game", kind:"sport", title:"e스포츠 (ELS07)", meta:"Pokémon UNITE / Elimination / 메달", venue:"Aichi Sky Expo Hall D", date:12, startHour:9.0, duration:11.0, mine:false, sportLabel:"e스포츠"},
+  {id:"s1217", category:"game", kind:"sport", title:"펜싱 (FEN11)", meta:"남자 Epee / 여자 Sabre Team 다이렉트 엘리미네이션", venue:"Aichi Sky Expo Hall F", date:12, startHour:9.0, duration:5.33, mine:false, sportLabel:"펜싱"},
+  {id:"s1218", category:"game", kind:"sport", title:"역도 (WLF09)", meta:"여자 69kg/77kg B조", venue:"Nagoya City Trade and Industry Center", date:12, startHour:10.0, duration:2.0, mine:false, sportLabel:"역도"},
+  {id:"s1219", category:"game", kind:"sport", title:"요트 (SAL03)", meta:"Boys/Girls Skiff / 혼성 Dinghy / Youth 혼성", venue:"Kaiyoh Yacht Harbor", date:12, startHour:11.0, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1220", category:"game", kind:"sport", title:"아티스틱 스위밍 (SWA03)", meta:"여자 Duet Free / 시상식", venue:"ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center", date:12, startHour:11.0, duration:2.0, mine:false, sportLabel:"아티스틱 스위밍"},
+  {id:"s1221", category:"game", kind:"baseball", title:"야구 (BBL21)", meta:"동메달 결정전 / 메달", venue:"Okazaki Chuo Sogo Park Baseball Stadium", date:12, startHour:12.0, duration:3.0, mine:false},
+  {id:"s1222", category:"game", kind:"sport", title:"복싱 (BOX13)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:12, startHour:12.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1223", category:"game", kind:"sport", title:"탁구 (TTE13)", meta:"남자 복식 / 여자 단식 준결승s", venue:"SKY HALL TOYOTA", date:12, startHour:12.0, duration:3.0, mine:false, sportLabel:"탁구"},
+  {id:"s1224", category:"game", kind:"sport", title:"요트 (SAL04)", meta:"남자/여자 Skiff", venue:"Kaiyoh Yacht Harbor", date:12, startHour:13.5, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1225", category:"game", kind:"sport", title:"역도 (WLF10)", meta:"여자 69kg/77kg A조 / Ceremonies", venue:"Nagoya City Trade and Industry Center", date:12, startHour:13.5, duration:5.83, mine:false, sportLabel:"역도"},
+  {id:"s1226", category:"game", kind:"sport", title:"펜싱 (FEN12)", meta:"Team 준결승s / 결승 / 시상식", venue:"Aichi Sky Expo Hall F", date:12, startHour:15.833333333333334, duration:5.0, mine:false, sportLabel:"펜싱"},
+  {id:"s1227", category:"game", kind:"sport", title:"복싱 (BOX14)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:12, startHour:17.0, duration:3.0, mine:false, sportLabel:"복싱"},
+  {id:"s1228", category:"game", kind:"sport", title:"아티스틱 스위밍 (SWA04)", meta:"혼성 Team Technical", venue:"ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center", date:12, startHour:17.0, duration:1.5, mine:false, sportLabel:"아티스틱 스위밍"},
+  {id:"s1229", category:"game", kind:"sport", title:"육상 (ATH06)", meta:"메달", venue:"Nagoya City Mizuho Park Athletic Stadium", date:12, startHour:18.0, duration:4.5, mine:false, sportLabel:"육상"},
+  {id:"s1230", category:"game", kind:"baseball", title:"야구 (BBL22)", meta:"금메달 결정전 / 시상식 / 메달", venue:"Toyohashi Municipal Baseball Stadium", date:12, startHour:18.5, duration:3.0, mine:true},
+  {id:"s1231", category:"game", kind:"sport", title:"탁구 (TTE14)", meta:"남자 복식 / 여자 단식 결승", venue:"SKY HALL TOYOTA", date:12, startHour:19.0, duration:2.5, mine:false, sportLabel:"탁구"},
+  {id:"s1232", category:"game", kind:"sport", title:"크리켓(T20) (CKT15)", meta:"남자 8강", venue:"Korogi Athletic Park", date:13, startHour:9.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1233", category:"game", kind:"sport", title:"e스포츠 (ELS08)", meta:"Honor of Kings / Elimination / 메달", venue:"Aichi Sky Expo Hall D", date:13, startHour:9.0, duration:11.0, mine:false, sportLabel:"e스포츠"},
+  {id:"s1234", category:"game", kind:"sport", title:"하키 (HOC10)", meta:"남자 조별리그 A/B (경기 6개)", venue:"Gifu Prefectural Green Stadium", date:13, startHour:9.0, duration:11.5, mine:false, sportLabel:"하키"},
+  {id:"s1235", category:"game", kind:"sport", title:"소프트볼 (SBL03)", meta:"예선", venue:"Anjo Softball Ground", date:13, startHour:9.0, duration:8.25, mine:false, sportLabel:"소프트볼"},
+  {id:"s1236", category:"game", kind:"sport", title:"세팍타크로 (SEW15)", meta:"남자 Regu / 여자 Double 예선", venue:"Nagoya City Mizuho Park Gymnasium", date:13, startHour:9.0, duration:2.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1237", category:"game", kind:"sport", title:"사격 (SHO09)", meta:"여자 25m Pistol / Trap", venue:"Aichi Prefectural General Shooting Gallery", date:13, startHour:9.0, duration:7.0, mine:false, sportLabel:"사격"},
+  {id:"s1238", category:"game", kind:"sport", title:"스쿼시 (SQU06)", meta:"여자/남자 Team 조별리그 Match", venue:"Nagoya Kinjo-Futo Arena", date:13, startHour:9.0, duration:12.0, mine:false, sportLabel:"스쿼시"},
+  {id:"s1239", category:"game", kind:"sport", title:"비치발리볼 (VBV09)", meta:"남자/여자 16강 (6)", venue:"Hekinan Ryokuchi Beach Court", date:13, startHour:9.0, duration:7.0, mine:false, sportLabel:"비치발리볼"},
+  {id:"s1240", category:"game", kind:"badminton", title:"배드민턴 (BDM09)", meta:"단식/복식/혼합복식 준결승s", venue:"Ichinomiya City Municipal Gymnasium", date:13, startHour:9.5, duration:11.0, mine:false},
+  {id:"s1241", category:"game", kind:"sport", title:"사이클(BMX 레이싱) (BMX01)", meta:"여자/남자 Qualifiers, 결승 / 시상식", venue:"Nagoya Velodrome BMX Race Course", date:13, startHour:9.5, duration:4.75, mine:false, sportLabel:"사이클(BMX 레이싱)"},
+  {id:"s1242", category:"game", kind:"sport", title:"격투스포츠(쿠라쉬) (KUR02)", meta:"여자 -78kg / 남자 -81kg 예선 & 결승 / 메달", venue:"Aichi Prefectural Martial Arts Hall", date:13, startHour:9.5, duration:8.0, mine:false, sportLabel:"격투스포츠(쿠라쉬)"},
+  {id:"s1243", category:"game", kind:"sport", title:"다이빙 (DIV03)", meta:"여자/남자 1m Springboard / 메달", venue:"Tokyo Aquatics Centre", date:13, startHour:10.0, duration:5.0, mine:false, sportLabel:"다이빙"},
+  {id:"s1244", category:"game", kind:"sport", title:"테니스 (TEN02)", meta:"단식/복식/혼합복식", venue:"Nagoya City Higashiyama Park Tennis Center", date:13, startHour:10.0, duration:11.0, mine:false, sportLabel:"테니스"},
+  {id:"s1245", category:"game", kind:"volleyball", title:"배구 (VVO15)", meta:"남자 1라운드 (경기 4개)", venue:"Okazaki Chuo Sogo Park Gymnasium", date:13, startHour:10.0, duration:11.33, mine:false},
+  {id:"s1246", category:"game", kind:"volleyball", title:"배구 (VVO16)", meta:"남자 1라운드 (경기 4개)", venue:"Park Arena Komaki", date:13, startHour:10.0, duration:11.0, mine:false},
+  {id:"s1247", category:"game", kind:"sport", title:"역도 (WLF11)", meta:"남자 85kg/95kg B조", venue:"Nagoya City Trade and Industry Center", date:13, startHour:10.0, duration:2.0, mine:false, sportLabel:"역도"},
+  {id:"s1248", category:"other", kind:"facility", title:"라운지 이용권 (OVH12)", meta:"라운지 이용 시간", venue:"OAW HOSPITALITY LOUNGE", date:13, startHour:11.0, duration:6.0, mine:false},
+  {id:"s1249", category:"game", kind:"sport", title:"요트 (SAL05)", meta:"혼성 Dinghy", venue:"Kaiyoh Yacht Harbor", date:13, startHour:11.0, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1250", category:"game", kind:"sport", title:"아티스틱 스위밍 (SWA05)", meta:"혼성 Team Free / 시상식", venue:"ToBiO Furuhashi Hironoshin Memorial Hamamatsu Swimming Center", date:13, startHour:11.0, duration:2.5, mine:false, sportLabel:"아티스틱 스위밍"},
+  {id:"s1251", category:"game", kind:"sport", title:"복싱 (BOX15)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:13, startHour:12.0, duration:2.5, mine:false, sportLabel:"복싱"},
+  {id:"s1252", category:"game", kind:"sport", title:"탁구 (TTE15)", meta:"남자 단식 / 여자 복식 준결승s", venue:"SKY HALL TOYOTA", date:13, startHour:12.0, duration:3.0, mine:false, sportLabel:"탁구"},
+  {id:"s1253", category:"game", kind:"sport", title:"요트 (SAL06)", meta:"Youth 혼성 Dinghy", venue:"Kaiyoh Yacht Harbor", date:13, startHour:13.5, duration:1.5, mine:false, sportLabel:"요트"},
+  {id:"s1254", category:"game", kind:"sport", title:"역도 (WLF12)", meta:"남자 85kg/95kg A조 / 시상식", venue:"Nagoya City Trade and Industry Center", date:13, startHour:13.5, duration:5.83, mine:false, sportLabel:"역도"},
+  {id:"s1255", category:"game", kind:"sport", title:"크리켓(T20) (CKT16)", meta:"남자 8강", venue:"Korogi Athletic Park", date:13, startHour:14.0, duration:3.0, mine:false, sportLabel:"크리켓(T20)"},
+  {id:"s1256", category:"game", kind:"sport", title:"세팍타크로 (SEW16)", meta:"남자 Regu / 여자 Double Semi결승", venue:"Nagoya City Mizuho Park Gymnasium", date:13, startHour:14.0, duration:2.0, mine:false, sportLabel:"세팍타크로"},
+  {id:"s1257", category:"game", kind:"sport", title:"복싱 (BOX16)", meta:"Event Schedule TBD", venue:"Nishio Gymnasium", date:13, startHour:17.0, duration:2.5, mine:false, sportLabel:"복싱"},
+  {id:"s1258", category:"game", kind:"sport", title:"탁구 (TTE16)", meta:"남자 단식 / 여자 복식 결승 / 시상식", venue:"SKY HALL TOYOTA", date:13, startHour:19.0, duration:2.5, mine:false, sportLabel:"탁구"},
+];
+
+let placedBlocks = []; // {id, poolId, kind, title, meta, venue, day (0-13), startHour, duration}
+let selectedTicket = null;
+let selectedDateFilter = null; // day index or null
+let uidCounter = 1;
+
+function fmtDate(dayIdx){
+  const d = new Date(START_DATE);
+  d.setDate(d.getDate()+dayIdx);
+  return d;
+}
+function weekdayKR(d){
+  return ["일","월","화","수","목","금","토"][d.getDay()];
+}
+
+function haversine(a,b){
+  if(!a||!b) return null;
+  const R=6371;
+  const dLat=(b.lat-a.lat)*Math.PI/180;
+  const dLng=(b.lng-a.lng)*Math.PI/180;
+  const la1=a.lat*Math.PI/180, la2=b.lat*Math.PI/180;
+  const h=Math.sin(dLat/2)**2 + Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)**2;
+  return R*2*Math.asin(Math.sqrt(h));
+}
+
+function renderLegend(){
+  const items = [
+    ["basketball5","5x5 농구", "linear-gradient(135deg,#E8552A,#c9411b)"],
+    ["3x3","3x3 농구", "linear-gradient(135deg,#3E6B63,#2b514a)"],
+    ["baseball","야구", "linear-gradient(135deg,#D4A73D,#a9822a)"],
+    ["volleyball","배구", "linear-gradient(135deg,#2f9e8f,#227267)"],
+    ["handball","핸드볼", "linear-gradient(135deg,#b23a6b,#832a4d)"],
+    ["badminton","배드민턴", "linear-gradient(135deg,#8aa63e,#63792c)"],
+    ["sport","기타 종목(색상 다양)", "linear-gradient(135deg,#9e7fc9,#6f56a0)"],
+    ["flight","항공편", "linear-gradient(135deg,#4a86c9,#2f5f96)"],
+    ["hotel","숙소", "linear-gradient(135deg,#9b7fc9,#6f56a0)"],
+    ["etc","기타/관광", "linear-gradient(135deg,#6b6480,#4b4560)"],
+    ["free","자유 일정", "linear-gradient(135deg,#5a5470,#413c56)"],
+  ];
+  document.getElementById('legendItems').innerHTML = items.map(([k,label,bg])=>
+    `<span><span class="swatch" style="background:${bg}"></span>${label}</span>`
+  ).join('');
+}
+
+// ---- Mini calendar date filter ----
+function renderMiniCal(){
+  const cal = document.getElementById('miniCal');
+  const datesWithItems = new Set(ticketPool.map(t=>t.date).filter(d=>d!=null));
+  cal.innerHTML = Array.from({length:DAYS}, (_,i)=>{
+    const d = fmtDate(i);
+    const has = datesWithItems.has(i);
+    return `<div class="cal-day ${selectedDateFilter===i?'active':''}" data-day="${i}">${d.getDate()}${has?'<span class="dot"></span>':''}</div>`;
+  }).join('');
+  cal.querySelectorAll('.cal-day').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const d = parseInt(el.dataset.day,10);
+      selectedDateFilter = (selectedDateFilter===d) ? null : d;
+      renderMiniCal();
+      renderTicketPool(document.getElementById('searchBox').value);
+    });
+  });
+}
+document.getElementById('calClear').addEventListener('click', ()=>{
+  selectedDateFilter = null;
+  renderMiniCal();
+  renderTicketPool(document.getElementById('searchBox').value);
+});
+
+// ---- Persistent storage ----
+// 클로드 아티팩트 안에서는 window.storage(계정 연동 저장소)를 쓰고,
+// 깃허브 페이지 등 클로드 밖에서 직접 열었을 때는 브라우저 localStorage로 자동 전환.
+const storageAdapter = (typeof window.storage !== 'undefined' && window.storage)
+  ? window.storage
+  : {
+      async get(key){
+        const v = window.localStorage.getItem(key);
+        if(v===null) throw new Error('not found');
+        return {key, value: v};
+      },
+      async set(key, value){
+        window.localStorage.setItem(key, value);
+        return {key, value};
+      },
+      async delete(key){
+        window.localStorage.removeItem(key);
+        return {key, deleted:true};
+      },
+    };
+
+let saveTimer = null;
+function setSaveStatus(state){
+  const el = document.getElementById('saveStatus');
+  if(state==='saving'){ el.textContent='저장 중…'; el.className='save-status oswald saving'; }
+  else if(state==='saved'){ el.textContent='저장됨'; el.className='save-status oswald saved'; }
+  else { el.textContent=''; el.className='save-status oswald'; }
+}
+function scheduleSave(){
+  setSaveStatus('saving');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{
+      await storageAdapter.set('nagoya-schedule-state', JSON.stringify({placedBlocks, ticketPool, uidCounter}));
+      setSaveStatus('saved');
+    }catch(err){
+      console.error('저장 실패', err);
+      setSaveStatus('');
+    }
+  }, 500);
+}
+async function loadState(){
+  try{
+    const res = await storageAdapter.get('nagoya-schedule-state');
+    if(res && res.value){
+      const data = JSON.parse(res.value);
+      if(data.placedBlocks) placedBlocks = data.placedBlocks;
+      if(data.ticketPool) ticketPool = data.ticketPool;
+      if(data.uidCounter) uidCounter = data.uidCounter;
+    }
+  }catch(err){
+    // 저장된 데이터가 없으면 조용히 기본값 사용
+  }
+}
+
+function renderTicketCard(t, isAdded){
+  const dateLabel = t.date!=null ? `${fmtDate(t.date).getMonth()+1}/${fmtDate(t.date).getDate()}(${weekdayKR(fmtDate(t.date))}) ${fmtHour(t.startHour)} · ` : '';
+  const badge = t.mine ? `<span class="mine-badge">내 티켓</span>` : '';
+  const addedBadge = isAdded ? `<span class="mine-badge" style="background:rgba(62,107,99,0.4);color:#bfe6df;">캘린더에 있음</span>` : '';
+  const quickAddBtn = isAdded
+    ? `<button class="quick-add" disabled style="opacity:0.4;cursor:default;">추가됨</button>`
+    : `<button class="quick-add" data-id="${t.id}" title="캘린더에 바로 추가">+ 추가</button>`;
+  return `
+    <div class="ticket ${selectedTicket===t.id?'selected':''} ${t.mine?'mine':''} ${isAdded?'is-added':''}" draggable="true" data-id="${t.id}" data-kind="${t.kind}" ${accentStyle(t)}>
+      <div class="perf"></div>
+      ${quickAddBtn}
+      <div class="t-kind">${labelForKind(t)}${badge}${addedBadge}</div>
+      <div class="t-title">${t.title}</div>
+      <div class="t-meta">${dateLabel}${t.venue||'장소 미정'}${t.meta?' · '+t.meta:''}</div>
+    </div>
+  `;
+}
+
+function renderTicketPool(filter=""){
+  const gamePoolEl = document.getElementById('gamePool');
+  const otherPoolEl = document.getElementById('otherPool');
+  const gameCountEl = document.getElementById('gameCount');
+  const f = filter.trim().toLowerCase();
+  const placedPoolIds = new Set(placedBlocks.map(b=>b.poolId).filter(Boolean));
+
+  const passes = t => {
+    // 날짜 필터를 걸었을 때는 이미 캘린더에 있어도 계속 보이게(대신 "추가됨" 표시)
+    if(selectedDateFilter==null && placedPoolIds.has(t.id)) return false;
+    if(selectedDateFilter!=null && t.date!==selectedDateFilter) return false;
+    if(!f) return true;
+    return (t.title+t.meta+(t.venue||'')+(t.sportLabel||'')).toLowerCase().includes(f);
+  };
+
+  const games = ticketPool.filter(t=>t.category==='game' && passes(t));
+  const others = ticketPool.filter(t=>t.category==='other' && passes(t));
+
+  if(gameCountEl) gameCountEl.textContent = `${games.length}건`;
+  gamePoolEl.innerHTML = games.map(t=>renderTicketCard(t, placedPoolIds.has(t.id))).join('') || `<p class="empty-hint">해당 조건의 경기가 없어요.</p>`;
+  otherPoolEl.innerHTML = others.map(t=>renderTicketCard(t, placedPoolIds.has(t.id))).join('') || `<p class="empty-hint">해당 조건의 기타 일정이 없어요.</p>`;
+
+  document.querySelectorAll('.ticket').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('quick-add')) return;
+      selectedTicket = (selectedTicket===el.dataset.id) ? null : el.dataset.id;
+      renderTicketPool(document.getElementById('searchBox').value);
+    });
+    el.addEventListener('dragstart', (e)=>{
+      e.dataTransfer.setData('text/plain', el.dataset.id);
+    });
+  });
+  document.querySelectorAll('.quick-add').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      placeFromPool(btn.dataset.id, null, null);
+      renderTicketPool(document.getElementById('searchBox').value);
+    });
+  });
+}
+
+function labelForKind(t){
+  const map = {basketball5:"5x5 농구", "3x3":"3x3 농구", baseball:"야구", volleyball:"배구", handball:"핸드볼", badminton:"배드민턴", flight:"항공편", hotel:"숙소", etc:"기타", free:"자유"};
+  if(t.kind==='sport') return t.sportLabel || '기타 종목';
+  return map[t.kind] || t.kind;
+}
+
+// ---- 지정되지 않은 종목(sport)용 해시 기반 색상 ----
+const SPORT_PALETTE = [
+  ['#c96b4a','#a14c30'], ['#4a9bc9','#2f6f96'], ['#9ec94a','#6f962f'],
+  ['#c94a9e','#962f70'], ['#4ac9a1','#2f9670'], ['#c9a14a','#96742f'],
+  ['#7a4ac9','#57329e'], ['#c94a4a','#962f2f'], ['#4a7ac9','#2f5896'],
+  ['#a1c94a','#749630'], ['#c94a7a','#963458'], ['#4ac9c9','#2f9696'],
+];
+function sportColorOf(label){
+  let hash = 0;
+  for(let i=0;i<label.length;i++){ hash = (hash*31 + label.charCodeAt(i)) & 0xffffffff; }
+  const idx = Math.abs(hash) % SPORT_PALETTE.length;
+  return SPORT_PALETTE[idx];
+}
+function accentStyle(t){
+  if(t.kind!=='sport') return '';
+  const [a,b] = sportColorOf(t.sportLabel||t.title);
+  return `style="--accent:${a};--accent-a:${a};--accent-b:${b};"`;
+}
+
+const WEEK_SIZE = 7;
+
+function renderGrid(){
+  const wrap = document.getElementById('gridWrap');
+  wrap.innerHTML = '';
+
+  for(let weekStart=0; weekStart<DAYS; weekStart+=WEEK_SIZE){
+    const weekDays = Math.min(WEEK_SIZE, DAYS-weekStart);
+    const grid = el('div','grid');
+    grid.style.gridTemplateColumns = `56px repeat(${weekDays}, minmax(0,1fr))`;
+    grid.dataset.weekStart = weekStart;
+
+    // header row
+    grid.appendChild(el('div','corner'));
+    for(let i=0;i<weekDays;i++){
+      const d = weekStart+i;
+      const date = fmtDate(d);
+      const wk = weekdayKR(date);
+      const head = el('div', 'day-head'+((wk==="토"||wk==="일")?' weekend':''));
+      head.innerHTML = `<div class="dnum oswald">${date.getMonth()+1}/${date.getDate()}</div><div class="dwk">${wk}</div>`;
+      grid.appendChild(head);
+    }
+
+    // hour rows
+    for(let h=HOUR_START; h<HOUR_END; h++){
+      const label = el('div','hour-label oswald');
+      label.textContent = h+":00";
+      grid.appendChild(label);
+      for(let i=0;i<weekDays;i++){
+        const d = weekStart+i;
+        const cell = el('div','cell');
+        cell.dataset.day = d;
+        cell.dataset.hour = h;
+        cell.style.height = ROW_H+'px';
+        cell.addEventListener('dragover', e=>{ e.preventDefault(); cell.classList.add('drop-hover'); });
+        cell.addEventListener('dragleave', ()=> cell.classList.remove('drop-hover'));
+        cell.addEventListener('drop', e=>{
+          e.preventDefault();
+          cell.classList.remove('drop-hover');
+          const poolId = e.dataTransfer.getData('text/plain');
+          placeFromPool(poolId, d, h);
+        });
+        cell.addEventListener('click', ()=>{
+          if(selectedTicket){
+            placeFromPool(selectedTicket, d, h);
+          } else {
+            openFreeModal(d,h);
+          }
+        });
+        grid.appendChild(cell);
+      }
+    }
+    wrap.appendChild(grid);
+  }
+
+  renderBlocks();
+}
+
+function el(tag, cls){ const e=document.createElement(tag); if(cls) e.className=cls; return e; }
+
+function placeFromPool(poolId, day, hour){
+  const t = ticketPool.find(x=>x.id===poolId);
+  if(!t) return;
+  // 이미 시간이 정해진 카드는 자체 날짜/시간을 그대로 쓰고, 정보가 없을 때만 드롭 위치를 사용
+  const useDay = (t.date!=null) ? t.date : day;
+  const useHour = (t.startHour!=null) ? t.startHour : hour;
+  placedBlocks.push({
+    id: 'b'+(uidCounter++), poolId: t.id,
+    kind: t.kind, title: t.title, meta: t.meta, venue: t.venue, sportLabel: t.sportLabel,
+    day: useDay, startHour: useHour, duration: t.duration
+  });
+  renderBlocks();
+  scheduleSave();
+}
+
+// 이미 시간이 확정된 항목(항공편/숙소/기타/내 티켓)을 캘린더에 자동 배치
+function fixedPoolIds(){
+  // 실제 확정된 개인 일정(항공편·숙소·지브리파크=personal)과 이미 구매한 티켓(mine)만 자동배치.
+  // 라운지 이용권/개회식 등 카탈로그 상 "기타"로 분류된 일반 세션은 자동배치 대상 아님.
+  return ticketPool.filter(t => t.personal || t.mine).map(t=>t.id);
+}
+function autoPlaceFixedEvents(){
+  const already = new Set(placedBlocks.map(b=>b.poolId));
+  fixedPoolIds().forEach(id=>{
+    if(!already.has(id)) placeFromPoolSilent(id);
+  });
+}
+function placeFromPoolSilent(poolId){
+  const t = ticketPool.find(x=>x.id===poolId);
+  if(!t || t.date==null) return;
+  placedBlocks.push({
+    id: 'b'+(uidCounter++), poolId: t.id,
+    kind: t.kind, title: t.title, meta: t.meta, venue: t.venue, sportLabel: t.sportLabel,
+    day: t.date, startHour: t.startHour, duration: t.duration
+  });
+}
+
+// ---- Free schedule modal ----
+function openFreeModal(day, hour){
+  const overlay = el('div','modal-overlay');
+  const dayOptions = Array.from({length:DAYS}, (_,i)=>{
+    const d = fmtDate(i);
+    return `<option value="${i}" ${i===day?'selected':''}>${d.getMonth()+1}/${d.getDate()} (${weekdayKR(d)})</option>`;
+  }).join('');
+
+  overlay.innerHTML = `
+    <div class="modal">
+      <h3>자유 일정 추가</h3>
+      <p class="m-sub">이동, 식사, 관광 등 직접 적는 일정이에요.</p>
+      <label>제목</label>
+      <input type="text" id="m-title" placeholder="예: 나고야역 이동, 우나기 맛집">
+      <div class="row2">
+        <div>
+          <label>날짜</label>
+          <select id="m-day">${dayOptions}</select>
+        </div>
+        <div>
+          <label>시작 시각</label>
+          <input type="number" id="m-hour" min="0" max="23" value="${Math.floor(hour)}">
+        </div>
+      </div>
+      <label>소요 시간 (시간 단위)</label>
+      <input type="number" id="m-duration" min="0.5" step="0.5" value="1">
+      <label>장소 (선택, 이동시간 계산용)</label>
+      <select id="m-venue">
+        <option value="">— 선택 안 함 —</option>
+        ${Object.keys(VENUES).map(v=>`<option value="${v}">${v}</option>`).join('')}
+      </select>
+      <div class="m-actions">
+        <button class="btn-cancel" id="m-cancel">취소</button>
+        <button class="btn-save" id="m-save">추가</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById('m-title').focus();
+
+  const close = ()=> overlay.remove();
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) close(); });
+  document.getElementById('m-cancel').addEventListener('click', close);
+  document.getElementById('m-save').addEventListener('click', ()=>{
+    const title = document.getElementById('m-title').value.trim();
+    if(!title){ document.getElementById('m-title').focus(); return; }
+    const d = parseInt(document.getElementById('m-day').value,10);
+    const h = parseFloat(document.getElementById('m-hour').value)||HOUR_START;
+    const dur = parseFloat(document.getElementById('m-duration').value)||1;
+    const venue = document.getElementById('m-venue').value || null;
+    placedBlocks.push({
+      id:'b'+(uidCounter++), kind:'free', title, meta:'', venue,
+      day:d, startHour:h, duration:dur
+    });
+    renderBlocks();
+    scheduleSave();
+    close();
+  });
+}
+
+document.getElementById('addFreeBtn').addEventListener('click', ()=>{
+  openFreeModal(0, HOUR_START);
+});
+
+function renderBlocks(){
+  // clear old blocks & travel tags
+  document.querySelectorAll('.block, .travel-tag').forEach(n=>n.remove());
+
+  // group by day for travel calc
+  const byDay = {};
+  placedBlocks.forEach(b=>{ (byDay[b.day]=byDay[b.day]||[]).push(b); });
+
+  placedBlocks.forEach(b=>{
+    const cellEl = document.querySelector(`.cell[data-day="${b.day}"][data-hour="${Math.floor(b.startHour)}"]`);
+    if(!cellEl) return;
+    const parentGrid = cellEl.closest('.grid');
+    const offsetTop = (b.startHour - Math.floor(b.startHour)) * ROW_H;
+    const top = cellEl.offsetTop + offsetTop;
+    const height = Math.max(b.duration*ROW_H - 4, 20);
+
+    const blockEl = el('div','block'+(b.kind==='sport'?'':''));
+    blockEl.dataset.kind = b.kind;
+    if(b.kind==='sport'){
+      const [a,bb] = sportColorOf(b.sportLabel||b.title);
+      blockEl.style.setProperty('--accent-a', a);
+      blockEl.style.setProperty('--accent-b', bb);
+    }
+    blockEl.style.top = top+'px';
+    blockEl.style.height = height+'px';
+    // position via left offset of the cell relative to its own week-grid
+    blockEl.style.left = (cellEl.offsetLeft+3)+'px';
+    blockEl.style.width = (cellEl.offsetWidth-6)+'px';
+    blockEl.style.position = 'absolute';
+    blockEl.innerHTML = `
+      <span class="remove" title="삭제">✕</span>
+      <div class="b-title">${b.title}</div>
+      <div class="b-meta">${b.venue? b.venue+' · ' : ''}${fmtHour(b.startHour)}–${fmtHour(b.startHour+b.duration)}</div>
+    `;
+    blockEl.querySelector('.remove').addEventListener('click', (e)=>{
+      e.stopPropagation();
+      placedBlocks = placedBlocks.filter(x=>x.id!==b.id);
+      renderBlocks();
+      scheduleSave();
+    });
+    parentGrid.appendChild(blockEl);
+  });
+
+  // 대중교통 이동시간 추정 태그 (같은 날 연속 일정 사이)
+  Object.values(byDay).forEach(list=>{
+    list.sort((a,b)=>a.startHour-b.startHour);
+    for(let i=0;i<list.length-1;i++){
+      const a=list[i], c=list[i+1];
+      if(!a.venue || !c.venue) continue;
+      const va=VENUES[a.venue], vb=VENUES[c.venue];
+      if(!va||!vb) continue;
+      const distKm = haversine(va,vb);
+      const transitMin = estimateTransitMinutes(distKm);
+      const gapMin = (c.startHour - (a.startHour+a.duration))*60;
+      const cellEl = document.querySelector(`.cell[data-day="${a.day}"][data-hour="${Math.floor(a.startHour+a.duration)}"]`);
+      if(!cellEl) continue;
+      const parentGrid = cellEl.closest('.grid');
+      const tag = el('div','travel-tag');
+      tag.style.position='absolute';
+      tag.style.top = (cellEl.offsetTop+2)+'px';
+      tag.style.left = (cellEl.offsetLeft+3)+'px';
+      tag.style.width = (cellEl.offsetWidth-6)+'px';
+      const warn = gapMin < transitMin ? ' ⚠' : '';
+      tag.textContent = `↓ ${distKm.toFixed(1)}km · 대중교통 약 ${transitMin}분(추정)${warn}`;
+      parentGrid.appendChild(tag);
+    }
+  });
+}
+
+// 대중교통 이동시간 추정치 (실시간 노선 데이터 없이 계산한 근사값)
+// 평균 이동속도 약 22km/h(환승·대기 포함) + 환승/도보 접근 기본 12분 가정
+function estimateTransitMinutes(distKm){
+  const AVG_SPEED_KMH = 22;
+  const BASE_OVERHEAD_MIN = 12;
+  return Math.round(BASE_OVERHEAD_MIN + (distKm/AVG_SPEED_KMH)*60);
+}
+
+function fmtHour(h){
+  const hh = Math.floor(h);
+  const mm = Math.round((h-hh)*60);
+  return `${hh}:${mm.toString().padStart(2,'0')}`;
+}
+
+document.getElementById('searchBox').addEventListener('input', (e)=>{
+  renderTicketPool(e.target.value);
+});
+
+async function init(){
+  renderLegend();
+  await loadState();
+  cleanupWronglyAutoPlaced();
+  autoPlaceFixedEvents();
+  renderMiniCal();
+  renderTicketPool();
+  renderGrid();
+  scheduleSave();
+}
+
+// 이전 버전에서 라운지/개회식 등이 잘못 자동배치됐던 블록을 정리 (personal/mine이 아닌 카탈로그성 기타 항목 제거)
+function cleanupWronglyAutoPlaced(){
+  placedBlocks = placedBlocks.filter(b=>{
+    if(!b.poolId) return true; // 자유 일정 등은 그대로 유지
+    const t = ticketPool.find(x=>x.id===b.poolId);
+    if(!t) return true; // 매칭 안 되면 그대로 유지(사용자가 직접 추가한 것일 수 있음)
+    if((t.kind==='facility' || t.kind==='ceremony') && !t.personal && !t.mine) return false;
+    return true;
+  });
+}
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('캘린더에 배치한 일정을 전부 지우고 초기 상태(항공편·숙소·지브리파크·내 티켓 11개만 자동 배치)로 되돌릴까요? 되돌릴 수 없어요.')) return;
+  try{ await storageAdapter.delete('nagoya-schedule-state'); }catch(e){}
+  placedBlocks = [];
+  selectedTicket = null;
+  selectedDateFilter = null;
+  autoPlaceFixedEvents();
+  renderMiniCal();
+  renderTicketPool();
+  renderGrid();
+  scheduleSave();
+});
+
+init();
+window.addEventListener('resize', renderBlocks);
+</script>
+</body>
+</html>
